@@ -1,0 +1,6270 @@
+{
+  "tool": "fuel-audit",
+  "version": "0.1.0",
+  "note": "All data is synthetic: Synthetic Fleet Co. (fictional). Every finding is a pattern to review, not a conclusion about what happened or who did it; savings are potential, only if a pattern is confirmed. Thresholds are local policy examples.",
+  "policy": "Example fleet fuel policy",
+  "totals": {
+    "rows": 868,
+    "analyzed": 856,
+    "error_rows": 12,
+    "data_findings": 12,
+    "review_findings": 37,
+    "review_txns": 36,
+    "vehicle_weeks": 32,
+    "vehicles_in_queue": 17,
+    "multi_pattern_weeks": 1,
+    "vehicles": 36,
+    "cards": 35,
+    "dollars": 48932.51,
+    "gallons": {
+      "regular": 9709.9,
+      "premium": 22.8,
+      "diesel": 5013.1
+    },
+    "telematics_miles": 215520.3,
+    "telematics_days": 2237,
+    "first_day": "2026-01-05",
+    "last_day": "2026-04-03",
+    "savings_once": 464.17
+  },
+  "counts": {
+    "odometer_missing": 76,
+    "odometer_no_telematics": 19,
+    "price_not_compared": 348,
+    "location_not_checkable": 0,
+    "close_not_checkable": 0,
+    "windows_scored": 696,
+    "windows_skipped": 47,
+    "weekdays_without_telematics": 68,
+    "routes_without_box": 188
+  },
+  "rules": {
+    "DQ001": {
+      "severity": "error",
+      "title": "Unreadable timestamp",
+      "count": 2
+    },
+    "DQ002": {
+      "severity": "error",
+      "title": "Unknown vehicle",
+      "count": 2
+    },
+    "DQ003": {
+      "severity": "error",
+      "title": "Unreadable value",
+      "count": 2
+    },
+    "DQ004": {
+      "severity": "error",
+      "title": "Gallons zero or negative",
+      "count": 2
+    },
+    "DQ005": {
+      "severity": "error",
+      "title": "Amount is not gallons times unit price",
+      "count": 2
+    },
+    "DQ006": {
+      "severity": "error",
+      "title": "Duplicate transaction id",
+      "count": 2
+    },
+    "FA001": {
+      "severity": "review",
+      "title": "Gallons over tank capacity",
+      "count": 6
+    },
+    "FA002": {
+      "severity": "review",
+      "title": "Fill too close to the previous one for the miles driven",
+      "count": 3
+    },
+    "FA003": {
+      "severity": "review",
+      "title": "MPG between fills outside the vehicle's range",
+      "count": 7
+    },
+    "FA004": {
+      "severity": "review",
+      "title": "Fill outside shift hours or on a weekend",
+      "count": 4
+    },
+    "FA005": {
+      "severity": "review",
+      "title": "Merchant far from base and from the day's route",
+      "count": 3
+    },
+    "FA006": {
+      "severity": "review",
+      "title": "Fuel grade differs from the vehicle's",
+      "count": 3
+    },
+    "FA007": {
+      "severity": "review",
+      "title": "Possible duplicate swipe",
+      "count": 3
+    },
+    "FA008": {
+      "severity": "review",
+      "title": "Odometer entry disagrees with telematics or goes backwards",
+      "count": 3
+    },
+    "FA009": {
+      "severity": "review",
+      "title": "Card used on a vehicle not in service",
+      "count": 2
+    },
+    "FA010": {
+      "severity": "review",
+      "title": "Price per gallon far above the area's median that day",
+      "count": 3
+    }
+  },
+  "story": {
+    "vehicle": {
+      "vehicle": "V07",
+      "type": "cargo van",
+      "department": "Delivery",
+      "first": 16.4,
+      "last": 12.6,
+      "drop_pct": 23.2,
+      "slope_per_week": -0.52,
+      "windows": 23,
+      "below_since": "2026-03-16",
+      "mpg_min": 13.0,
+      "mpg_max": 21.0,
+      "fill_share_pct": 49.7,
+      "max_share_pct": 90.4,
+      "over_capacity": 0,
+      "first_day": "2026-01-15",
+      "last_day": "2026-04-02"
+    },
+    "card": {
+      "card": "C09",
+      "fills": 5,
+      "vehicles": [
+        "V09"
+      ],
+      "mpg_flags": 0,
+      "windows": 8
+    },
+    "text": "Vehicle V07 (cargo van, Delivery): MPG fell steadily from 16.4 to 12.6 (23.2% lower, a least-squares trend of -0.52 MPG a week over 23 fill windows from 2026-01-15 to 2026-04-02) and has stayed below its expected 13 to 21 MPG since 2026-03-16. Its fills stayed normal size: the median fill is 49.7% of the tank, the largest 90.4%, and none over capacity. A steady fall with ordinary fills is a pattern to review with maintenance first (tyre pressure, a dragging brake or a fuel system leak are common causes). Separately, card C09 shows 5 fills over tank capacity, on vehicle V09, and none of that vehicle's 8 scored MPG windows is out of range (windows holding an over-capacity fill are not scored): a different pattern on a different card and vehicle, to review on its own."
+  },
+  "queue": [
+    {
+      "vehicle": "V15",
+      "week": "2026-W10",
+      "type": "sedan",
+      "department": "Delivery",
+      "cards": [
+        "C15"
+      ],
+      "patterns": 3,
+      "findings": 3,
+      "rules": [
+        "FA004",
+        "FA005",
+        "FA010"
+      ],
+      "txns": [
+        "T00542",
+        "T00585"
+      ],
+      "savings": 6.87,
+      "rank": 1
+    },
+    {
+      "vehicle": "V07",
+      "week": "2026-W14",
+      "type": "cargo van",
+      "department": "Delivery",
+      "cards": [
+        "C07"
+      ],
+      "patterns": 1,
+      "findings": 2,
+      "rules": [
+        "FA003"
+      ],
+      "txns": [
+        "T00811",
+        "T00857"
+      ],
+      "savings": 16.14,
+      "rank": 2
+    },
+    {
+      "vehicle": "V07",
+      "week": "2026-W13",
+      "type": "cargo van",
+      "department": "Delivery",
+      "cards": [
+        "C07"
+      ],
+      "patterns": 1,
+      "findings": 2,
+      "rules": [
+        "FA003"
+      ],
+      "txns": [
+        "T00739",
+        "T00783"
+      ],
+      "savings": 13.02,
+      "rank": 3
+    },
+    {
+      "vehicle": "V07",
+      "week": "2026-W12",
+      "type": "cargo van",
+      "department": "Delivery",
+      "cards": [
+        "C07"
+      ],
+      "patterns": 1,
+      "findings": 2,
+      "rules": [
+        "FA003"
+      ],
+      "txns": [
+        "T00676",
+        "T00721"
+      ],
+      "savings": 7.67,
+      "rank": 4
+    },
+    {
+      "vehicle": "V17",
+      "week": "2026-W09",
+      "type": "box truck",
+      "department": "Field Service",
+      "cards": [
+        "C17"
+      ],
+      "patterns": 1,
+      "findings": 1,
+      "rules": [
+        "FA007"
+      ],
+      "txns": [
+        "T00512"
+      ],
+      "savings": 93.07,
+      "rank": 5
+    },
+    {
+      "vehicle": "V11",
+      "week": "2026-W10",
+      "type": "box truck",
+      "department": "Delivery",
+      "cards": [
+        "C11"
+      ],
+      "patterns": 1,
+      "findings": 1,
+      "rules": [
+        "FA001"
+      ],
+      "txns": [
+        "T00568"
+      ],
+      "savings": 36.28,
+      "rank": 6
+    },
+    {
+      "vehicle": "V36",
+      "week": "2026-W12",
+      "type": "cargo van",
+      "department": "Grounds",
+      "cards": [
+        "C36"
+      ],
+      "patterns": 1,
+      "findings": 1,
+      "rules": [
+        "FA009"
+      ],
+      "txns": [
+        "T00701"
+      ],
+      "savings": 35.02,
+      "rank": 7
+    },
+    {
+      "vehicle": "V36",
+      "week": "2026-W13",
+      "type": "cargo van",
+      "department": "Grounds",
+      "cards": [
+        "C36"
+      ],
+      "patterns": 1,
+      "findings": 1,
+      "rules": [
+        "FA009"
+      ],
+      "txns": [
+        "T00776"
+      ],
+      "savings": 34.64,
+      "rank": 8
+    },
+    {
+      "vehicle": "V22",
+      "week": "2026-W06",
+      "type": "pickup",
+      "department": "Facilities",
+      "cards": [
+        "C22"
+      ],
+      "patterns": 1,
+      "findings": 1,
+      "rules": [
+        "FA002"
+      ],
+      "txns": [
+        "T00277"
+      ],
+      "savings": 32.28,
+      "rank": 9
+    },
+    {
+      "vehicle": "V10",
+      "week": "2026-W11",
+      "type": "pickup",
+      "department": "Facilities",
+      "cards": [
+        "C10"
+      ],
+      "patterns": 1,
+      "findings": 1,
+      "rules": [
+        "FA002"
+      ],
+      "txns": [
+        "T00618"
+      ],
+      "savings": 27.67,
+      "rank": 10
+    },
+    {
+      "vehicle": "V33",
+      "week": "2026-W09",
+      "type": "sedan",
+      "department": "Field Service",
+      "cards": [
+        "C33"
+      ],
+      "patterns": 1,
+      "findings": 1,
+      "rules": [
+        "FA007"
+      ],
+      "txns": [
+        "T00527"
+      ],
+      "savings": 21.68,
+      "rank": 11
+    },
+    {
+      "vehicle": "V21",
+      "week": "2026-W08",
+      "type": "sedan",
+      "department": "Field Service",
+      "cards": [
+        "C21"
+      ],
+      "patterns": 1,
+      "findings": 1,
+      "rules": [
+        "FA007"
+      ],
+      "txns": [
+        "T00425"
+      ],
+      "savings": 21.46,
+      "rank": 12
+    },
+    {
+      "vehicle": "V14",
+      "week": "2026-W12",
+      "type": "cargo van",
+      "department": "Facilities",
+      "cards": [
+        "C14"
+      ],
+      "patterns": 1,
+      "findings": 1,
+      "rules": [
+        "FA010"
+      ],
+      "txns": [
+        "T00695"
+      ],
+      "savings": 20.96,
+      "rank": 13
+    },
+    {
+      "vehicle": "V30",
+      "week": "2026-W12",
+      "type": "cargo van",
+      "department": "Facilities",
+      "cards": [
+        "C30"
+      ],
+      "patterns": 1,
+      "findings": 1,
+      "rules": [
+        "FA002"
+      ],
+      "txns": [
+        "T00708"
+      ],
+      "savings": 18.95,
+      "rank": 14
+    },
+    {
+      "vehicle": "V30",
+      "week": "2026-W13",
+      "type": "cargo van",
+      "department": "Facilities",
+      "cards": [
+        "C30"
+      ],
+      "patterns": 1,
+      "findings": 1,
+      "rules": [
+        "FA010"
+      ],
+      "txns": [
+        "T00766"
+      ],
+      "savings": 13.73,
+      "rank": 15
+    },
+    {
+      "vehicle": "V09",
+      "week": "2026-W12",
+      "type": "sedan",
+      "department": "Field Service",
+      "cards": [
+        "C09"
+      ],
+      "patterns": 1,
+      "findings": 1,
+      "rules": [
+        "FA001"
+      ],
+      "txns": [
+        "T00680"
+      ],
+      "savings": 12.18,
+      "rank": 16
+    },
+    {
+      "vehicle": "V09",
+      "week": "2026-W08",
+      "type": "sedan",
+      "department": "Field Service",
+      "cards": [
+        "C09"
+      ],
+      "patterns": 1,
+      "findings": 1,
+      "rules": [
+        "FA001"
+      ],
+      "txns": [
+        "T00440"
+      ],
+      "savings": 10.31,
+      "rank": 17
+    },
+    {
+      "vehicle": "V09",
+      "week": "2026-W10",
+      "type": "sedan",
+      "department": "Field Service",
+      "cards": [
+        "C09"
+      ],
+      "patterns": 1,
+      "findings": 1,
+      "rules": [
+        "FA001"
+      ],
+      "txns": [
+        "T00595"
+      ],
+      "savings": 9.99,
+      "rank": 18
+    },
+    {
+      "vehicle": "V09",
+      "week": "2026-W13",
+      "type": "sedan",
+      "department": "Field Service",
+      "cards": [
+        "C09"
+      ],
+      "patterns": 1,
+      "findings": 1,
+      "rules": [
+        "FA001"
+      ],
+      "txns": [
+        "T00760"
+      ],
+      "savings": 8.68,
+      "rank": 19
+    },
+    {
+      "vehicle": "V09",
+      "week": "2026-W09",
+      "type": "sedan",
+      "department": "Field Service",
+      "cards": [
+        "C09"
+      ],
+      "patterns": 1,
+      "findings": 1,
+      "rules": [
+        "FA001"
+      ],
+      "txns": [
+        "T00520"
+      ],
+      "savings": 8.23,
+      "rank": 20
+    },
+    {
+      "vehicle": "V28",
+      "week": "2026-W04",
+      "type": "pickup",
+      "department": "Grounds",
+      "cards": [
+        "C28"
+      ],
+      "patterns": 1,
+      "findings": 1,
+      "rules": [
+        "FA006"
+      ],
+      "txns": [
+        "T00167"
+      ],
+      "savings": 7.8,
+      "rank": 21
+    },
+    {
+      "vehicle": "V33",
+      "week": "2026-W12",
+      "type": "sedan",
+      "department": "Field Service",
+      "cards": [
+        "C33"
+      ],
+      "patterns": 1,
+      "findings": 1,
+      "rules": [
+        "FA006"
+      ],
+      "txns": [
+        "T00698"
+      ],
+      "savings": 5.13,
+      "rank": 22
+    },
+    {
+      "vehicle": "V07",
+      "week": "2026-W11",
+      "type": "cargo van",
+      "department": "Delivery",
+      "cards": [
+        "C07"
+      ],
+      "patterns": 1,
+      "findings": 1,
+      "rules": [
+        "FA003"
+      ],
+      "txns": [
+        "T00612"
+      ],
+      "savings": 2.41,
+      "rank": 23
+    },
+    {
+      "vehicle": "V06",
+      "week": "2026-W13",
+      "type": "cargo van",
+      "department": "Facilities",
+      "cards": [
+        "C06"
+      ],
+      "patterns": 1,
+      "findings": 1,
+      "rules": [
+        "FA005"
+      ],
+      "txns": [
+        "T00753"
+      ],
+      "savings": 0.0,
+      "rank": 24
+    },
+    {
+      "vehicle": "V11",
+      "week": "2026-W13",
+      "type": "box truck",
+      "department": "Delivery",
+      "cards": [
+        "C11"
+      ],
+      "patterns": 1,
+      "findings": 1,
+      "rules": [
+        "FA005"
+      ],
+      "txns": [
+        "T00765"
+      ],
+      "savings": 0.0,
+      "rank": 25
+    },
+    {
+      "vehicle": "V14",
+      "week": "2026-W13",
+      "type": "cargo van",
+      "department": "Facilities",
+      "cards": [
+        "C14"
+      ],
+      "patterns": 1,
+      "findings": 1,
+      "rules": [
+        "FA004"
+      ],
+      "txns": [
+        "T00763"
+      ],
+      "savings": 0.0,
+      "rank": 26
+    },
+    {
+      "vehicle": "V16",
+      "week": "2026-W12",
+      "type": "pickup",
+      "department": "Grounds",
+      "cards": [
+        "C16"
+      ],
+      "patterns": 1,
+      "findings": 1,
+      "rules": [
+        "FA008"
+      ],
+      "txns": [
+        "T00735"
+      ],
+      "savings": 0.0,
+      "rank": 27
+    },
+    {
+      "vehicle": "V20",
+      "week": "2026-W13",
+      "type": "cargo van",
+      "department": "Grounds",
+      "cards": [
+        "C20"
+      ],
+      "patterns": 1,
+      "findings": 1,
+      "rules": [
+        "FA008"
+      ],
+      "txns": [
+        "T00768"
+      ],
+      "savings": 0.0,
+      "rank": 28
+    },
+    {
+      "vehicle": "V23",
+      "week": "2026-W09",
+      "type": "box truck",
+      "department": "Delivery",
+      "cards": [
+        "C23"
+      ],
+      "patterns": 1,
+      "findings": 1,
+      "rules": [
+        "FA006"
+      ],
+      "txns": [
+        "T00524"
+      ],
+      "savings": 0.0,
+      "rank": 29
+    },
+    {
+      "vehicle": "V23",
+      "week": "2026-W10",
+      "type": "box truck",
+      "department": "Delivery",
+      "cards": [
+        "C23"
+      ],
+      "patterns": 1,
+      "findings": 1,
+      "rules": [
+        "FA004"
+      ],
+      "txns": [
+        "T00574"
+      ],
+      "savings": 0.0,
+      "rank": 30
+    },
+    {
+      "vehicle": "V28",
+      "week": "2026-W03",
+      "type": "pickup",
+      "department": "Grounds",
+      "cards": [
+        "C28"
+      ],
+      "patterns": 1,
+      "findings": 1,
+      "rules": [
+        "FA004"
+      ],
+      "txns": [
+        "T00121"
+      ],
+      "savings": 0.0,
+      "rank": 31
+    },
+    {
+      "vehicle": "V28",
+      "week": "2026-W05",
+      "type": "pickup",
+      "department": "Grounds",
+      "cards": [
+        "C28"
+      ],
+      "patterns": 1,
+      "findings": 1,
+      "rules": [
+        "FA008"
+      ],
+      "txns": [
+        "T00248"
+      ],
+      "savings": 0.0,
+      "rank": 32
+    }
+  ],
+  "savings": {
+    "by_rule": {
+      "FA001": {
+        "findings": 6,
+        "dollars": 85.67
+      },
+      "FA002": {
+        "findings": 3,
+        "dollars": 78.9
+      },
+      "FA003": {
+        "findings": 7,
+        "dollars": 39.24
+      },
+      "FA004": {
+        "findings": 4,
+        "dollars": 0.0
+      },
+      "FA005": {
+        "findings": 3,
+        "dollars": 0.0
+      },
+      "FA006": {
+        "findings": 3,
+        "dollars": 12.93
+      },
+      "FA007": {
+        "findings": 3,
+        "dollars": 136.21
+      },
+      "FA008": {
+        "findings": 3,
+        "dollars": 0.0
+      },
+      "FA009": {
+        "findings": 2,
+        "dollars": 69.66
+      },
+      "FA010": {
+        "findings": 3,
+        "dollars": 41.56
+      }
+    },
+    "total_once": 464.17,
+    "per_pattern_sum": 464.17,
+    "txns": 36
+  },
+  "mpg": [
+    {
+      "vehicle": "V01",
+      "type": "pickup",
+      "department": "Field Service",
+      "mpg_min": 13.0,
+      "mpg_max": 21.0,
+      "windows": 11,
+      "first": 16.2,
+      "last": 16.4,
+      "change_pct": 1.0,
+      "slope_per_week": 0.07,
+      "below": 0,
+      "above": 0,
+      "points": [
+        {
+          "day": "2026-01-21",
+          "mpg": 16.21,
+          "txn": "T00156"
+        },
+        {
+          "day": "2026-01-27",
+          "mpg": 15.83,
+          "txn": "T00210"
+        },
+        {
+          "day": "2026-02-02",
+          "mpg": 16.43,
+          "txn": "T00255"
+        },
+        {
+          "day": "2026-02-04",
+          "mpg": 15.44,
+          "txn": "T00292"
+        },
+        {
+          "day": "2026-02-09",
+          "mpg": 15.98,
+          "txn": "T00329"
+        },
+        {
+          "day": "2026-02-12",
+          "mpg": 15.32,
+          "txn": "T00373"
+        },
+        {
+          "day": "2026-03-03",
+          "mpg": 16.97,
+          "txn": "T00558"
+        },
+        {
+          "day": "2026-03-06",
+          "mpg": 17.3,
+          "txn": "T00589"
+        },
+        {
+          "day": "2026-03-11",
+          "mpg": 16.56,
+          "txn": "T00634"
+        },
+        {
+          "day": "2026-03-27",
+          "mpg": 16.37,
+          "txn": "T00804"
+        },
+        {
+          "day": "2026-04-01",
+          "mpg": 16.1,
+          "txn": "T00842"
+        }
+      ]
+    },
+    {
+      "vehicle": "V02",
+      "type": "cargo van",
+      "department": "Facilities",
+      "mpg_min": 13.0,
+      "mpg_max": 21.0,
+      "windows": 20,
+      "first": 16.4,
+      "last": 16.8,
+      "change_pct": 2.0,
+      "slope_per_week": 0.04,
+      "below": 0,
+      "above": 0,
+      "points": [
+        {
+          "day": "2026-01-19",
+          "mpg": 16.64,
+          "txn": "T00131"
+        },
+        {
+          "day": "2026-01-22",
+          "mpg": 16.86,
+          "txn": "T00158"
+        },
+        {
+          "day": "2026-01-27",
+          "mpg": 16.17,
+          "txn": "T00208"
+        },
+        {
+          "day": "2026-01-30",
+          "mpg": 16.41,
+          "txn": "T00240"
+        },
+        {
+          "day": "2026-02-04",
+          "mpg": 16.48,
+          "txn": "T00287"
+        },
+        {
+          "day": "2026-02-06",
+          "mpg": 16.26,
+          "txn": "T00317"
+        },
+        {
+          "day": "2026-02-11",
+          "mpg": 16.92,
+          "txn": "T00354"
+        },
+        {
+          "day": "2026-02-16",
+          "mpg": 15.95,
+          "txn": "T00403"
+        },
+        {
+          "day": "2026-02-19",
+          "mpg": 16.55,
+          "txn": "T00447"
+        },
+        {
+          "day": "2026-02-24",
+          "mpg": 16.38,
+          "txn": "T00481"
+        },
+        {
+          "day": "2026-02-26",
+          "mpg": 16.36,
+          "txn": "T00508"
+        },
+        {
+          "day": "2026-03-03",
+          "mpg": 16.04,
+          "txn": "T00557"
+        },
+        {
+          "day": "2026-03-06",
+          "mpg": 15.85,
+          "txn": "T00593"
+        },
+        {
+          "day": "2026-03-10",
+          "mpg": 16.36,
+          "txn": "T00631"
+        },
+        {
+          "day": "2026-03-13",
+          "mpg": 16.87,
+          "txn": "T00671"
+        },
+        {
+          "day": "2026-03-18",
+          "mpg": 16.45,
+          "txn": "T00711"
+        },
+        {
+          "day": "2026-03-23",
+          "mpg": 17.89,
+          "txn": "T00744"
+        },
+        {
+          "day": "2026-03-25",
+          "mpg": 16.67,
+          "txn": "T00769"
+        },
+        {
+          "day": "2026-03-30",
+          "mpg": 17.26,
+          "txn": "T00813"
+        },
+        {
+          "day": "2026-04-02",
+          "mpg": 16.59,
+          "txn": "T00852"
+        }
+      ]
+    },
+    {
+      "vehicle": "V03",
+      "type": "sedan",
+      "department": "Delivery",
+      "mpg_min": 26.0,
+      "mpg_max": 38.0,
+      "windows": 17,
+      "first": 29.3,
+      "last": 31.1,
+      "change_pct": 6.0,
+      "slope_per_week": 0.32,
+      "below": 0,
+      "above": 0,
+      "points": [
+        {
+          "day": "2026-01-20",
+          "mpg": 28.13,
+          "txn": "T00148"
+        },
+        {
+          "day": "2026-01-23",
+          "mpg": 28.59,
+          "txn": "T00180"
+        },
+        {
+          "day": "2026-01-28",
+          "mpg": 29.45,
+          "txn": "T00217"
+        },
+        {
+          "day": "2026-02-02",
+          "mpg": 31.12,
+          "txn": "T00259"
+        },
+        {
+          "day": "2026-02-04",
+          "mpg": 29.3,
+          "txn": "T00293"
+        },
+        {
+          "day": "2026-02-09",
+          "mpg": 29.44,
+          "txn": "T00333"
+        },
+        {
+          "day": "2026-02-13",
+          "mpg": 30.04,
+          "txn": "T00385"
+        },
+        {
+          "day": "2026-02-19",
+          "mpg": 31.93,
+          "txn": "T00441"
+        },
+        {
+          "day": "2026-02-24",
+          "mpg": 32.72,
+          "txn": "T00480"
+        },
+        {
+          "day": "2026-03-02",
+          "mpg": 32.04,
+          "txn": "T00535"
+        },
+        {
+          "day": "2026-03-05",
+          "mpg": 30.95,
+          "txn": "T00580"
+        },
+        {
+          "day": "2026-03-10",
+          "mpg": 29.96,
+          "txn": "T00628"
+        },
+        {
+          "day": "2026-03-13",
+          "mpg": 30.67,
+          "txn": "T00670"
+        },
+        {
+          "day": "2026-03-17",
+          "mpg": 30.59,
+          "txn": "T00696"
+        },
+        {
+          "day": "2026-03-23",
+          "mpg": 31.07,
+          "txn": "T00751"
+        },
+        {
+          "day": "2026-03-27",
+          "mpg": 31.69,
+          "txn": "T00805"
+        },
+        {
+          "day": "2026-04-01",
+          "mpg": 33.67,
+          "txn": "T00841"
+        }
+      ]
+    },
+    {
+      "vehicle": "V04",
+      "type": "pickup",
+      "department": "Grounds",
+      "mpg_min": 13.0,
+      "mpg_max": 21.0,
+      "windows": 18,
+      "first": 16.3,
+      "last": 17.4,
+      "change_pct": 7.0,
+      "slope_per_week": 0.2,
+      "below": 0,
+      "above": 0,
+      "points": [
+        {
+          "day": "2026-01-20",
+          "mpg": 14.99,
+          "txn": "T00145"
+        },
+        {
+          "day": "2026-01-23",
+          "mpg": 16.47,
+          "txn": "T00175"
+        },
+        {
+          "day": "2026-01-28",
+          "mpg": 15.77,
+          "txn": "T00215"
+        },
+        {
+          "day": "2026-02-02",
+          "mpg": 16.92,
+          "txn": "T00260"
+        },
+        {
+          "day": "2026-02-05",
+          "mpg": 16.1,
+          "txn": "T00299"
+        },
+        {
+          "day": "2026-02-10",
+          "mpg": 16.56,
+          "txn": "T00351"
+        },
+        {
+          "day": "2026-02-13",
+          "mpg": 16.96,
+          "txn": "T00380"
+        },
+        {
+          "day": "2026-02-18",
+          "mpg": 17.53,
+          "txn": "T00429"
+        },
+        {
+          "day": "2026-02-20",
+          "mpg": 17.33,
+          "txn": "T00463"
+        },
+        {
+          "day": "2026-02-26",
+          "mpg": 16.56,
+          "txn": "T00518"
+        },
+        {
+          "day": "2026-03-03",
+          "mpg": 16.94,
+          "txn": "T00547"
+        },
+        {
+          "day": "2026-03-06",
+          "mpg": 17.54,
+          "txn": "T00588"
+        },
+        {
+          "day": "2026-03-12",
+          "mpg": 17.37,
+          "txn": "T00656"
+        },
+        {
+          "day": "2026-03-18",
+          "mpg": 17.33,
+          "txn": "T00710"
+        },
+        {
+          "day": "2026-03-23",
+          "mpg": 16.87,
+          "txn": "T00747"
+        },
+        {
+          "day": "2026-03-27",
+          "mpg": 18.52,
+          "txn": "T00792"
+        },
+        {
+          "day": "2026-03-31",
+          "mpg": 17.47,
+          "txn": "T00823"
+        },
+        {
+          "day": "2026-04-02",
+          "mpg": 18.32,
+          "txn": "T00849"
+        }
+      ]
+    },
+    {
+      "vehicle": "V05",
+      "type": "box truck",
+      "department": "Field Service",
+      "mpg_min": 7.0,
+      "mpg_max": 12.0,
+      "windows": 30,
+      "first": 8.9,
+      "last": 9.2,
+      "change_pct": 3.2,
+      "slope_per_week": 0.04,
+      "below": 0,
+      "above": 0,
+      "points": [
+        {
+          "day": "2026-01-14",
+          "mpg": 8.86,
+          "txn": "T00084"
+        },
+        {
+          "day": "2026-01-16",
+          "mpg": 8.71,
+          "txn": "T00117"
+        },
+        {
+          "day": "2026-01-20",
+          "mpg": 8.82,
+          "txn": "T00136"
+        },
+        {
+          "day": "2026-01-22",
+          "mpg": 8.69,
+          "txn": "T00170"
+        },
+        {
+          "day": "2026-01-26",
+          "mpg": 8.75,
+          "txn": "T00193"
+        },
+        {
+          "day": "2026-01-28",
+          "mpg": 8.95,
+          "txn": "T00216"
+        },
+        {
+          "day": "2026-01-30",
+          "mpg": 9.09,
+          "txn": "T00251"
+        },
+        {
+          "day": "2026-02-03",
+          "mpg": 9.24,
+          "txn": "T00271"
+        },
+        {
+          "day": "2026-02-05",
+          "mpg": 8.99,
+          "txn": "T00300"
+        },
+        {
+          "day": "2026-02-09",
+          "mpg": 9.0,
+          "txn": "T00320"
+        },
+        {
+          "day": "2026-02-10",
+          "mpg": 8.53,
+          "txn": "T00345"
+        },
+        {
+          "day": "2026-02-12",
+          "mpg": 8.86,
+          "txn": "T00367"
+        },
+        {
+          "day": "2026-02-16",
+          "mpg": 9.2,
+          "txn": "T00393"
+        },
+        {
+          "day": "2026-02-17",
+          "mpg": 9.27,
+          "txn": "T00406"
+        },
+        {
+          "day": "2026-02-19",
+          "mpg": 8.36,
+          "txn": "T00435"
+        },
+        {
+          "day": "2026-02-23",
+          "mpg": 8.19,
+          "txn": "T00469"
+        },
+        {
+          "day": "2026-02-25",
+          "mpg": 8.23,
+          "txn": "T00495"
+        },
+        {
+          "day": "2026-02-27",
+          "mpg": 8.84,
+          "txn": "T00529"
+        },
+        {
+          "day": "2026-03-03",
+          "mpg": 8.24,
+          "txn": "T00556"
+        },
+        {
+          "day": "2026-03-05",
+          "mpg": 8.43,
+          "txn": "T00582"
+        },
+        {
+          "day": "2026-03-09",
+          "mpg": 8.88,
+          "txn": "T00602"
+        },
+        {
+          "day": "2026-03-11",
+          "mpg": 9.24,
+          "txn": "T00639"
+        },
+        {
+          "day": "2026-03-13",
+          "mpg": 9.21,
+          "txn": "T00665"
+        },
+        {
+          "day": "2026-03-17",
+          "mpg": 8.8,
+          "txn": "T00692"
+        },
+        {
+          "day": "2026-03-19",
+          "mpg": 9.61,
+          "txn": "T00712"
+        },
+        {
+          "day": "2026-03-23",
+          "mpg": 9.61,
+          "txn": "T00740"
+        },
+        {
+          "day": "2026-03-25",
+          "mpg": 9.17,
+          "txn": "T00775"
+        },
+        {
+          "day": "2026-03-27",
+          "mpg": 9.04,
+          "txn": "T00807"
+        },
+        {
+          "day": "2026-03-31",
+          "mpg": 9.08,
+          "txn": "T00825"
+        },
+        {
+          "day": "2026-04-02",
+          "mpg": 9.76,
+          "txn": "T00851"
+        }
+      ]
+    },
+    {
+      "vehicle": "V06",
+      "type": "cargo van",
+      "department": "Facilities",
+      "mpg_min": 13.0,
+      "mpg_max": 21.0,
+      "windows": 21,
+      "first": 16.3,
+      "last": 16.4,
+      "change_pct": 0.7,
+      "slope_per_week": 0.12,
+      "below": 0,
+      "above": 0,
+      "points": [
+        {
+          "day": "2026-01-15",
+          "mpg": 16.56,
+          "txn": "T00098"
+        },
+        {
+          "day": "2026-01-20",
+          "mpg": 15.78,
+          "txn": "T00138"
+        },
+        {
+          "day": "2026-01-23",
+          "mpg": 16.23,
+          "txn": "T00181"
+        },
+        {
+          "day": "2026-01-28",
+          "mpg": 15.34,
+          "txn": "T00223"
+        },
+        {
+          "day": "2026-01-30",
+          "mpg": 16.32,
+          "txn": "T00247"
+        },
+        {
+          "day": "2026-02-04",
+          "mpg": 16.37,
+          "txn": "T00288"
+        },
+        {
+          "day": "2026-02-06",
+          "mpg": 16.86,
+          "txn": "T00313"
+        },
+        {
+          "day": "2026-02-10",
+          "mpg": 16.36,
+          "txn": "T00348"
+        },
+        {
+          "day": "2026-02-13",
+          "mpg": 15.58,
+          "txn": "T00391"
+        },
+        {
+          "day": "2026-02-18",
+          "mpg": 15.98,
+          "txn": "T00427"
+        },
+        {
+          "day": "2026-02-23",
+          "mpg": 15.39,
+          "txn": "T00475"
+        },
+        {
+          "day": "2026-02-26",
+          "mpg": 16.92,
+          "txn": "T00503"
+        },
+        {
+          "day": "2026-03-03",
+          "mpg": 15.98,
+          "txn": "T00555"
+        },
+        {
+          "day": "2026-03-05",
+          "mpg": 17.46,
+          "txn": "T00577"
+        },
+        {
+          "day": "2026-03-09",
+          "mpg": 16.19,
+          "txn": "T00606"
+        },
+        {
+          "day": "2026-03-12",
+          "mpg": 16.42,
+          "txn": "T00657"
+        },
+        {
+          "day": "2026-03-17",
+          "mpg": 15.88,
+          "txn": "T00691"
+        },
+        {
+          "day": "2026-03-19",
+          "mpg": 16.43,
+          "txn": "T00717"
+        },
+        {
+          "day": "2026-03-24",
+          "mpg": 17.73,
+          "txn": "T00753"
+        },
+        {
+          "day": "2026-03-27",
+          "mpg": 17.24,
+          "txn": "T00802"
+        },
+        {
+          "day": "2026-04-01",
+          "mpg": 18.26,
+          "txn": "T00843"
+        }
+      ]
+    },
+    {
+      "vehicle": "V07",
+      "type": "cargo van",
+      "department": "Delivery",
+      "mpg_min": 13.0,
+      "mpg_max": 21.0,
+      "windows": 23,
+      "first": 16.4,
+      "last": 12.6,
+      "change_pct": -23.2,
+      "slope_per_week": -0.52,
+      "below": 7,
+      "above": 0,
+      "points": [
+        {
+          "day": "2026-01-15",
+          "mpg": 17.65,
+          "txn": "T00100"
+        },
+        {
+          "day": "2026-01-19",
+          "mpg": 16.35,
+          "txn": "T00128"
+        },
+        {
+          "day": "2026-01-22",
+          "mpg": 16.65,
+          "txn": "T00161"
+        },
+        {
+          "day": "2026-01-26",
+          "mpg": 16.37,
+          "txn": "T00192"
+        },
+        {
+          "day": "2026-01-29",
+          "mpg": 16.74,
+          "txn": "T00228"
+        },
+        {
+          "day": "2026-02-02",
+          "mpg": 15.99,
+          "txn": "T00265"
+        },
+        {
+          "day": "2026-02-05",
+          "mpg": 15.71,
+          "txn": "T00305"
+        },
+        {
+          "day": "2026-02-09",
+          "mpg": 15.22,
+          "txn": "T00332"
+        },
+        {
+          "day": "2026-02-12",
+          "mpg": 15.29,
+          "txn": "T00365"
+        },
+        {
+          "day": "2026-02-16",
+          "mpg": 14.88,
+          "txn": "T00399"
+        },
+        {
+          "day": "2026-02-19",
+          "mpg": 14.5,
+          "txn": "T00438"
+        },
+        {
+          "day": "2026-02-23",
+          "mpg": 13.98,
+          "txn": "T00471"
+        },
+        {
+          "day": "2026-02-26",
+          "mpg": 14.36,
+          "txn": "T00501"
+        },
+        {
+          "day": "2026-03-02",
+          "mpg": 13.89,
+          "txn": "T00539"
+        },
+        {
+          "day": "2026-03-05",
+          "mpg": 13.93,
+          "txn": "T00576"
+        },
+        {
+          "day": "2026-03-09",
+          "mpg": 12.83,
+          "txn": "T00612"
+        },
+        {
+          "day": "2026-03-12",
+          "mpg": 13.06,
+          "txn": "T00658"
+        },
+        {
+          "day": "2026-03-16",
+          "mpg": 12.57,
+          "txn": "T00676"
+        },
+        {
+          "day": "2026-03-19",
+          "mpg": 12.3,
+          "txn": "T00721"
+        },
+        {
+          "day": "2026-03-23",
+          "mpg": 12.79,
+          "txn": "T00739"
+        },
+        {
+          "day": "2026-03-26",
+          "mpg": 11.86,
+          "txn": "T00783"
+        },
+        {
+          "day": "2026-03-30",
+          "mpg": 12.63,
+          "txn": "T00811"
+        },
+        {
+          "day": "2026-04-02",
+          "mpg": 11.05,
+          "txn": "T00857"
+        }
+      ]
+    },
+    {
+      "vehicle": "V08",
+      "type": "cargo van",
+      "department": "Grounds",
+      "mpg_min": 13.0,
+      "mpg_max": 21.0,
+      "windows": 20,
+      "first": 15.6,
+      "last": 16.2,
+      "change_pct": 4.3,
+      "slope_per_week": 0.12,
+      "below": 0,
+      "above": 0,
+      "points": [
+        {
+          "day": "2026-01-16",
+          "mpg": 15.45,
+          "txn": "T00111"
+        },
+        {
+          "day": "2026-01-21",
+          "mpg": 14.83,
+          "txn": "T00157"
+        },
+        {
+          "day": "2026-01-26",
+          "mpg": 15.19,
+          "txn": "T00191"
+        },
+        {
+          "day": "2026-01-29",
+          "mpg": 15.71,
+          "txn": "T00226"
+        },
+        {
+          "day": "2026-02-02",
+          "mpg": 16.36,
+          "txn": "T00262"
+        },
+        {
+          "day": "2026-02-05",
+          "mpg": 15.84,
+          "txn": "T00303"
+        },
+        {
+          "day": "2026-02-10",
+          "mpg": 16.26,
+          "txn": "T00340"
+        },
+        {
+          "day": "2026-02-12",
+          "mpg": 16.07,
+          "txn": "T00375"
+        },
+        {
+          "day": "2026-02-16",
+          "mpg": 17.32,
+          "txn": "T00396"
+        },
+        {
+          "day": "2026-02-19",
+          "mpg": 15.95,
+          "txn": "T00443"
+        },
+        {
+          "day": "2026-02-23",
+          "mpg": 15.92,
+          "txn": "T00478"
+        },
+        {
+          "day": "2026-02-26",
+          "mpg": 15.23,
+          "txn": "T00515"
+        },
+        {
+          "day": "2026-03-02",
+          "mpg": 16.59,
+          "txn": "T00536"
+        },
+        {
+          "day": "2026-03-04",
+          "mpg": 15.86,
+          "txn": "T00570"
+        },
+        {
+          "day": "2026-03-06",
+          "mpg": 16.4,
+          "txn": "T00590"
+        },
+        {
+          "day": "2026-03-10",
+          "mpg": 14.93,
+          "txn": "T00622"
+        },
+        {
+          "day": "2026-03-13",
+          "mpg": 16.1,
+          "txn": "T00672"
+        },
+        {
+          "day": "2026-03-18",
+          "mpg": 15.99,
+          "txn": "T00702"
+        },
+        {
+          "day": "2026-03-23",
+          "mpg": 17.37,
+          "txn": "T00737"
+        },
+        {
+          "day": "2026-03-26",
+          "mpg": 17.08,
+          "txn": "T00786"
+        }
+      ]
+    },
+    {
+      "vehicle": "V09",
+      "type": "sedan",
+      "department": "Field Service",
+      "mpg_min": 26.0,
+      "mpg_max": 38.0,
+      "windows": 8,
+      "first": 30.2,
+      "last": 29.9,
+      "change_pct": -1.3,
+      "slope_per_week": -0.16,
+      "below": 0,
+      "above": 0,
+      "points": [
+        {
+          "day": "2026-01-19",
+          "mpg": 29.81,
+          "txn": "T00129"
+        },
+        {
+          "day": "2026-01-22",
+          "mpg": 30.68,
+          "txn": "T00168"
+        },
+        {
+          "day": "2026-01-27",
+          "mpg": 31.12,
+          "txn": "T00206"
+        },
+        {
+          "day": "2026-01-30",
+          "mpg": 30.64,
+          "txn": "T00245"
+        },
+        {
+          "day": "2026-02-04",
+          "mpg": 30.7,
+          "txn": "T00281"
+        },
+        {
+          "day": "2026-02-09",
+          "mpg": 29.99,
+          "txn": "T00324"
+        },
+        {
+          "day": "2026-02-12",
+          "mpg": 30.1,
+          "txn": "T00368"
+        },
+        {
+          "day": "2026-02-16",
+          "mpg": 29.62,
+          "txn": "T00397"
+        }
+      ]
+    },
+    {
+      "vehicle": "V10",
+      "type": "pickup",
+      "department": "Facilities",
+      "mpg_min": 13.0,
+      "mpg_max": 21.0,
+      "windows": 16,
+      "first": 16.9,
+      "last": 16.8,
+      "change_pct": -0.7,
+      "slope_per_week": -0.01,
+      "below": 0,
+      "above": 0,
+      "points": [
+        {
+          "day": "2026-01-21",
+          "mpg": 17.16,
+          "txn": "T00149"
+        },
+        {
+          "day": "2026-01-26",
+          "mpg": 16.18,
+          "txn": "T00197"
+        },
+        {
+          "day": "2026-01-28",
+          "mpg": 17.13,
+          "txn": "T00221"
+        },
+        {
+          "day": "2026-02-02",
+          "mpg": 16.9,
+          "txn": "T00258"
+        },
+        {
+          "day": "2026-02-05",
+          "mpg": 16.91,
+          "txn": "T00301"
+        },
+        {
+          "day": "2026-02-10",
+          "mpg": 16.69,
+          "txn": "T00346"
+        },
+        {
+          "day": "2026-02-16",
+          "mpg": 16.76,
+          "txn": "T00401"
+        },
+        {
+          "day": "2026-02-20",
+          "mpg": 17.21,
+          "txn": "T00452"
+        },
+        {
+          "day": "2026-02-24",
+          "mpg": 16.97,
+          "txn": "T00485"
+        },
+        {
+          "day": "2026-02-27",
+          "mpg": 17.17,
+          "txn": "T00519"
+        },
+        {
+          "day": "2026-03-04",
+          "mpg": 16.82,
+          "txn": "T00566"
+        },
+        {
+          "day": "2026-03-09",
+          "mpg": 16.79,
+          "txn": "T00616"
+        },
+        {
+          "day": "2026-03-19",
+          "mpg": 17.2,
+          "txn": "T00714"
+        },
+        {
+          "day": "2026-03-24",
+          "mpg": 16.31,
+          "txn": "T00762"
+        },
+        {
+          "day": "2026-03-27",
+          "mpg": 16.82,
+          "txn": "T00788"
+        },
+        {
+          "day": "2026-04-01",
+          "mpg": 16.69,
+          "txn": "T00844"
+        }
+      ]
+    },
+    {
+      "vehicle": "V11",
+      "type": "box truck",
+      "department": "Delivery",
+      "mpg_min": 7.0,
+      "mpg_max": 12.0,
+      "windows": 26,
+      "first": 8.6,
+      "last": 9.2,
+      "change_pct": 5.9,
+      "slope_per_week": 0.05,
+      "below": 0,
+      "above": 0,
+      "points": [
+        {
+          "day": "2026-01-15",
+          "mpg": 8.41,
+          "txn": "T00106"
+        },
+        {
+          "day": "2026-01-19",
+          "mpg": 8.95,
+          "txn": "T00124"
+        },
+        {
+          "day": "2026-01-21",
+          "mpg": 8.58,
+          "txn": "T00153"
+        },
+        {
+          "day": "2026-01-23",
+          "mpg": 9.1,
+          "txn": "T00182"
+        },
+        {
+          "day": "2026-01-27",
+          "mpg": 8.9,
+          "txn": "T00207"
+        },
+        {
+          "day": "2026-01-29",
+          "mpg": 8.6,
+          "txn": "T00230"
+        },
+        {
+          "day": "2026-02-02",
+          "mpg": 8.69,
+          "txn": "T00256"
+        },
+        {
+          "day": "2026-02-04",
+          "mpg": 8.1,
+          "txn": "T00289"
+        },
+        {
+          "day": "2026-02-06",
+          "mpg": 8.73,
+          "txn": "T00312"
+        },
+        {
+          "day": "2026-02-10",
+          "mpg": 8.8,
+          "txn": "T00343"
+        },
+        {
+          "day": "2026-02-12",
+          "mpg": 8.67,
+          "txn": "T00376"
+        },
+        {
+          "day": "2026-02-16",
+          "mpg": 8.34,
+          "txn": "T00404"
+        },
+        {
+          "day": "2026-02-18",
+          "mpg": 8.48,
+          "txn": "T00433"
+        },
+        {
+          "day": "2026-02-20",
+          "mpg": 9.07,
+          "txn": "T00449"
+        },
+        {
+          "day": "2026-02-24",
+          "mpg": 9.42,
+          "txn": "T00482"
+        },
+        {
+          "day": "2026-02-26",
+          "mpg": 8.84,
+          "txn": "T00517"
+        },
+        {
+          "day": "2026-03-02",
+          "mpg": 8.62,
+          "txn": "T00541"
+        },
+        {
+          "day": "2026-03-11",
+          "mpg": 9.05,
+          "txn": "T00641"
+        },
+        {
+          "day": "2026-03-13",
+          "mpg": 9.16,
+          "txn": "T00673"
+        },
+        {
+          "day": "2026-03-17",
+          "mpg": 7.99,
+          "txn": "T00699"
+        },
+        {
+          "day": "2026-03-19",
+          "mpg": 8.8,
+          "txn": "T00719"
+        },
+        {
+          "day": "2026-03-23",
+          "mpg": 9.46,
+          "txn": "T00738"
+        },
+        {
+          "day": "2026-03-25",
+          "mpg": 9.66,
+          "txn": "T00765"
+        },
+        {
+          "day": "2026-03-27",
+          "mpg": 9.15,
+          "txn": "T00799"
+        },
+        {
+          "day": "2026-03-31",
+          "mpg": 8.8,
+          "txn": "T00829"
+        },
+        {
+          "day": "2026-04-02",
+          "mpg": 9.24,
+          "txn": "T00859"
+        }
+      ]
+    },
+    {
+      "vehicle": "V12",
+      "type": "cargo van",
+      "department": "Grounds",
+      "mpg_min": 13.0,
+      "mpg_max": 21.0,
+      "windows": 21,
+      "first": 15.8,
+      "last": 16.8,
+      "change_pct": 5.8,
+      "slope_per_week": 0.14,
+      "below": 0,
+      "above": 0,
+      "points": [
+        {
+          "day": "2026-01-20",
+          "mpg": 16.19,
+          "txn": "T00141"
+        },
+        {
+          "day": "2026-01-22",
+          "mpg": 16.01,
+          "txn": "T00165"
+        },
+        {
+          "day": "2026-01-27",
+          "mpg": 15.54,
+          "txn": "T00209"
+        },
+        {
+          "day": "2026-01-30",
+          "mpg": 15.84,
+          "txn": "T00243"
+        },
+        {
+          "day": "2026-02-04",
+          "mpg": 15.38,
+          "txn": "T00294"
+        },
+        {
+          "day": "2026-02-09",
+          "mpg": 15.75,
+          "txn": "T00335"
+        },
+        {
+          "day": "2026-02-12",
+          "mpg": 16.37,
+          "txn": "T00366"
+        },
+        {
+          "day": "2026-02-17",
+          "mpg": 16.61,
+          "txn": "T00420"
+        },
+        {
+          "day": "2026-02-19",
+          "mpg": 16.72,
+          "txn": "T00448"
+        },
+        {
+          "day": "2026-02-23",
+          "mpg": 16.23,
+          "txn": "T00467"
+        },
+        {
+          "day": "2026-02-26",
+          "mpg": 16.58,
+          "txn": "T00507"
+        },
+        {
+          "day": "2026-03-02",
+          "mpg": 16.1,
+          "txn": "T00537"
+        },
+        {
+          "day": "2026-03-05",
+          "mpg": 16.24,
+          "txn": "T00575"
+        },
+        {
+          "day": "2026-03-10",
+          "mpg": 16.33,
+          "txn": "T00626"
+        },
+        {
+          "day": "2026-03-13",
+          "mpg": 16.76,
+          "txn": "T00663"
+        },
+        {
+          "day": "2026-03-17",
+          "mpg": 17.5,
+          "txn": "T00686"
+        },
+        {
+          "day": "2026-03-19",
+          "mpg": 16.27,
+          "txn": "T00722"
+        },
+        {
+          "day": "2026-03-24",
+          "mpg": 17.51,
+          "txn": "T00758"
+        },
+        {
+          "day": "2026-03-26",
+          "mpg": 16.4,
+          "txn": "T00777"
+        },
+        {
+          "day": "2026-03-30",
+          "mpg": 18.04,
+          "txn": "T00815"
+        },
+        {
+          "day": "2026-04-01",
+          "mpg": 16.64,
+          "txn": "T00835"
+        }
+      ]
+    },
+    {
+      "vehicle": "V13",
+      "type": "pickup",
+      "department": "Field Service",
+      "mpg_min": 13.0,
+      "mpg_max": 21.0,
+      "windows": 16,
+      "first": 16.6,
+      "last": 17.2,
+      "change_pct": 3.8,
+      "slope_per_week": 0.11,
+      "below": 0,
+      "above": 0,
+      "points": [
+        {
+          "day": "2026-01-21",
+          "mpg": 15.67,
+          "txn": "T00152"
+        },
+        {
+          "day": "2026-01-26",
+          "mpg": 16.95,
+          "txn": "T00199"
+        },
+        {
+          "day": "2026-01-30",
+          "mpg": 15.99,
+          "txn": "T00253"
+        },
+        {
+          "day": "2026-02-04",
+          "mpg": 16.94,
+          "txn": "T00279"
+        },
+        {
+          "day": "2026-02-09",
+          "mpg": 16.6,
+          "txn": "T00331"
+        },
+        {
+          "day": "2026-02-13",
+          "mpg": 17.2,
+          "txn": "T00379"
+        },
+        {
+          "day": "2026-02-17",
+          "mpg": 16.74,
+          "txn": "T00407"
+        },
+        {
+          "day": "2026-02-23",
+          "mpg": 16.63,
+          "txn": "T00468"
+        },
+        {
+          "day": "2026-02-26",
+          "mpg": 16.44,
+          "txn": "T00500"
+        },
+        {
+          "day": "2026-03-03",
+          "mpg": 16.6,
+          "txn": "T00545"
+        },
+        {
+          "day": "2026-03-06",
+          "mpg": 16.4,
+          "txn": "T00600"
+        },
+        {
+          "day": "2026-03-12",
+          "mpg": 17.22,
+          "txn": "T00652"
+        },
+        {
+          "day": "2026-03-18",
+          "mpg": 16.87,
+          "txn": "T00707"
+        },
+        {
+          "day": "2026-03-24",
+          "mpg": 17.8,
+          "txn": "T00754"
+        },
+        {
+          "day": "2026-03-27",
+          "mpg": 16.85,
+          "txn": "T00801"
+        },
+        {
+          "day": "2026-04-02",
+          "mpg": 17.8,
+          "txn": "T00856"
+        }
+      ]
+    },
+    {
+      "vehicle": "V14",
+      "type": "cargo van",
+      "department": "Facilities",
+      "mpg_min": 13.0,
+      "mpg_max": 21.0,
+      "windows": 22,
+      "first": 16.0,
+      "last": 16.5,
+      "change_pct": 3.5,
+      "slope_per_week": 0.11,
+      "below": 0,
+      "above": 0,
+      "points": [
+        {
+          "day": "2026-01-15",
+          "mpg": 15.32,
+          "txn": "T00105"
+        },
+        {
+          "day": "2026-01-19",
+          "mpg": 14.64,
+          "txn": "T00130"
+        },
+        {
+          "day": "2026-01-22",
+          "mpg": 15.96,
+          "txn": "T00159"
+        },
+        {
+          "day": "2026-01-26",
+          "mpg": 16.51,
+          "txn": "T00185"
+        },
+        {
+          "day": "2026-01-29",
+          "mpg": 15.96,
+          "txn": "T00236"
+        },
+        {
+          "day": "2026-02-02",
+          "mpg": 16.17,
+          "txn": "T00257"
+        },
+        {
+          "day": "2026-02-04",
+          "mpg": 15.7,
+          "txn": "T00295"
+        },
+        {
+          "day": "2026-02-09",
+          "mpg": 15.71,
+          "txn": "T00327"
+        },
+        {
+          "day": "2026-02-12",
+          "mpg": 15.21,
+          "txn": "T00377"
+        },
+        {
+          "day": "2026-02-17",
+          "mpg": 16.6,
+          "txn": "T00409"
+        },
+        {
+          "day": "2026-02-19",
+          "mpg": 17.97,
+          "txn": "T00439"
+        },
+        {
+          "day": "2026-02-24",
+          "mpg": 16.88,
+          "txn": "T00488"
+        },
+        {
+          "day": "2026-02-27",
+          "mpg": 17.54,
+          "txn": "T00522"
+        },
+        {
+          "day": "2026-03-03",
+          "mpg": 15.95,
+          "txn": "T00550"
+        },
+        {
+          "day": "2026-03-05",
+          "mpg": 17.32,
+          "txn": "T00583"
+        },
+        {
+          "day": "2026-03-09",
+          "mpg": 15.99,
+          "txn": "T00607"
+        },
+        {
+          "day": "2026-03-12",
+          "mpg": 16.69,
+          "txn": "T00647"
+        },
+        {
+          "day": "2026-03-17",
+          "mpg": 16.56,
+          "txn": "T00695"
+        },
+        {
+          "day": "2026-03-20",
+          "mpg": 16.73,
+          "txn": "T00728"
+        },
+        {
+          "day": "2026-03-24",
+          "mpg": 16.41,
+          "txn": "T00763"
+        },
+        {
+          "day": "2026-03-27",
+          "mpg": 16.51,
+          "txn": "T00803"
+        },
+        {
+          "day": "2026-04-01",
+          "mpg": 16.15,
+          "txn": "T00839"
+        }
+      ]
+    },
+    {
+      "vehicle": "V15",
+      "type": "sedan",
+      "department": "Delivery",
+      "mpg_min": 26.0,
+      "mpg_max": 38.0,
+      "windows": 17,
+      "first": 30.7,
+      "last": 31.9,
+      "change_pct": 4.2,
+      "slope_per_week": 0.18,
+      "below": 0,
+      "above": 0,
+      "points": [
+        {
+          "day": "2026-01-20",
+          "mpg": 29.02,
+          "txn": "T00140"
+        },
+        {
+          "day": "2026-01-23",
+          "mpg": 31.06,
+          "txn": "T00178"
+        },
+        {
+          "day": "2026-01-28",
+          "mpg": 30.65,
+          "txn": "T00220"
+        },
+        {
+          "day": "2026-02-03",
+          "mpg": 32.6,
+          "txn": "T00269"
+        },
+        {
+          "day": "2026-02-06",
+          "mpg": 30.45,
+          "txn": "T00314"
+        },
+        {
+          "day": "2026-02-12",
+          "mpg": 31.88,
+          "txn": "T00370"
+        },
+        {
+          "day": "2026-02-17",
+          "mpg": 29.74,
+          "txn": "T00408"
+        },
+        {
+          "day": "2026-02-20",
+          "mpg": 31.35,
+          "txn": "T00450"
+        },
+        {
+          "day": "2026-02-25",
+          "mpg": 31.41,
+          "txn": "T00490"
+        },
+        {
+          "day": "2026-03-02",
+          "mpg": 32.66,
+          "txn": "T00542"
+        },
+        {
+          "day": "2026-03-05",
+          "mpg": 32.57,
+          "txn": "T00585"
+        },
+        {
+          "day": "2026-03-10",
+          "mpg": 31.54,
+          "txn": "T00624"
+        },
+        {
+          "day": "2026-03-13",
+          "mpg": 31.41,
+          "txn": "T00669"
+        },
+        {
+          "day": "2026-03-19",
+          "mpg": 31.51,
+          "txn": "T00723"
+        },
+        {
+          "day": "2026-03-25",
+          "mpg": 31.95,
+          "txn": "T00767"
+        },
+        {
+          "day": "2026-03-30",
+          "mpg": 32.08,
+          "txn": "T00817"
+        },
+        {
+          "day": "2026-04-02",
+          "mpg": 32.69,
+          "txn": "T00853"
+        }
+      ]
+    },
+    {
+      "vehicle": "V16",
+      "type": "pickup",
+      "department": "Grounds",
+      "mpg_min": 13.0,
+      "mpg_max": 21.0,
+      "windows": 17,
+      "first": 16.8,
+      "last": 17.0,
+      "change_pct": 1.1,
+      "slope_per_week": 0.03,
+      "below": 0,
+      "above": 0,
+      "points": [
+        {
+          "day": "2026-01-21",
+          "mpg": 16.86,
+          "txn": "T00154"
+        },
+        {
+          "day": "2026-01-26",
+          "mpg": 16.05,
+          "txn": "T00195"
+        },
+        {
+          "day": "2026-01-29",
+          "mpg": 16.67,
+          "txn": "T00235"
+        },
+        {
+          "day": "2026-02-04",
+          "mpg": 16.78,
+          "txn": "T00291"
+        },
+        {
+          "day": "2026-02-09",
+          "mpg": 16.88,
+          "txn": "T00336"
+        },
+        {
+          "day": "2026-02-12",
+          "mpg": 17.83,
+          "txn": "T00362"
+        },
+        {
+          "day": "2026-02-17",
+          "mpg": 19.23,
+          "txn": "T00405"
+        },
+        {
+          "day": "2026-02-20",
+          "mpg": 17.42,
+          "txn": "T00456"
+        },
+        {
+          "day": "2026-02-26",
+          "mpg": 16.69,
+          "txn": "T00502"
+        },
+        {
+          "day": "2026-03-03",
+          "mpg": 15.79,
+          "txn": "T00554"
+        },
+        {
+          "day": "2026-03-06",
+          "mpg": 17.15,
+          "txn": "T00594"
+        },
+        {
+          "day": "2026-03-12",
+          "mpg": 16.93,
+          "txn": "T00644"
+        },
+        {
+          "day": "2026-03-17",
+          "mpg": 16.62,
+          "txn": "T00693"
+        },
+        {
+          "day": "2026-03-20",
+          "mpg": 16.58,
+          "txn": "T00735"
+        },
+        {
+          "day": "2026-03-26",
+          "mpg": 16.97,
+          "txn": "T00782"
+        },
+        {
+          "day": "2026-03-31",
+          "mpg": 18.06,
+          "txn": "T00826"
+        },
+        {
+          "day": "2026-04-02",
+          "mpg": 17.38,
+          "txn": "T00854"
+        }
+      ]
+    },
+    {
+      "vehicle": "V17",
+      "type": "box truck",
+      "department": "Field Service",
+      "mpg_min": 7.0,
+      "mpg_max": 12.0,
+      "windows": 26,
+      "first": 9.2,
+      "last": 9.7,
+      "change_pct": 5.6,
+      "slope_per_week": 0.05,
+      "below": 0,
+      "above": 0,
+      "points": [
+        {
+          "day": "2026-01-15",
+          "mpg": 9.89,
+          "txn": "T00095"
+        },
+        {
+          "day": "2026-01-19",
+          "mpg": 9.08,
+          "txn": "T00133"
+        },
+        {
+          "day": "2026-01-21",
+          "mpg": 9.21,
+          "txn": "T00150"
+        },
+        {
+          "day": "2026-01-23",
+          "mpg": 8.67,
+          "txn": "T00184"
+        },
+        {
+          "day": "2026-01-27",
+          "mpg": 9.32,
+          "txn": "T00211"
+        },
+        {
+          "day": "2026-01-29",
+          "mpg": 8.53,
+          "txn": "T00237"
+        },
+        {
+          "day": "2026-02-02",
+          "mpg": 9.2,
+          "txn": "T00263"
+        },
+        {
+          "day": "2026-02-04",
+          "mpg": 9.62,
+          "txn": "T00278"
+        },
+        {
+          "day": "2026-02-06",
+          "mpg": 9.99,
+          "txn": "T00309"
+        },
+        {
+          "day": "2026-02-10",
+          "mpg": 9.93,
+          "txn": "T00338"
+        },
+        {
+          "day": "2026-02-12",
+          "mpg": 9.42,
+          "txn": "T00361"
+        },
+        {
+          "day": "2026-02-16",
+          "mpg": 8.75,
+          "txn": "T00402"
+        },
+        {
+          "day": "2026-02-18",
+          "mpg": 9.2,
+          "txn": "T00431"
+        },
+        {
+          "day": "2026-02-20",
+          "mpg": 8.96,
+          "txn": "T00454"
+        },
+        {
+          "day": "2026-02-24",
+          "mpg": 9.4,
+          "txn": "T00489"
+        },
+        {
+          "day": "2026-02-26",
+          "mpg": 9.03,
+          "txn": "T00510"
+        },
+        {
+          "day": "2026-03-02",
+          "mpg": 9.32,
+          "txn": "T00540"
+        },
+        {
+          "day": "2026-03-04",
+          "mpg": 9.34,
+          "txn": "T00567"
+        },
+        {
+          "day": "2026-03-06",
+          "mpg": 10.14,
+          "txn": "T00591"
+        },
+        {
+          "day": "2026-03-10",
+          "mpg": 9.33,
+          "txn": "T00625"
+        },
+        {
+          "day": "2026-03-20",
+          "mpg": 10.46,
+          "txn": "T00727"
+        },
+        {
+          "day": "2026-03-24",
+          "mpg": 9.41,
+          "txn": "T00761"
+        },
+        {
+          "day": "2026-03-26",
+          "mpg": 9.39,
+          "txn": "T00785"
+        },
+        {
+          "day": "2026-03-30",
+          "mpg": 9.04,
+          "txn": "T00814"
+        },
+        {
+          "day": "2026-04-01",
+          "mpg": 10.2,
+          "txn": "T00836"
+        },
+        {
+          "day": "2026-04-03",
+          "mpg": 10.03,
+          "txn": "T00863"
+        }
+      ]
+    },
+    {
+      "vehicle": "V18",
+      "type": "cargo van",
+      "department": "Facilities",
+      "mpg_min": 13.0,
+      "mpg_max": 21.0,
+      "windows": 21,
+      "first": 16.4,
+      "last": 16.5,
+      "change_pct": 1.0,
+      "slope_per_week": 0.03,
+      "below": 0,
+      "above": 0,
+      "points": [
+        {
+          "day": "2026-01-19",
+          "mpg": 16.86,
+          "txn": "T00122"
+        },
+        {
+          "day": "2026-01-22",
+          "mpg": 15.27,
+          "txn": "T00166"
+        },
+        {
+          "day": "2026-01-27",
+          "mpg": 16.11,
+          "txn": "T00203"
+        },
+        {
+          "day": "2026-01-30",
+          "mpg": 16.12,
+          "txn": "T00250"
+        },
+        {
+          "day": "2026-02-04",
+          "mpg": 16.66,
+          "txn": "T00282"
+        },
+        {
+          "day": "2026-02-09",
+          "mpg": 16.37,
+          "txn": "T00334"
+        },
+        {
+          "day": "2026-02-12",
+          "mpg": 16.43,
+          "txn": "T00369"
+        },
+        {
+          "day": "2026-02-16",
+          "mpg": 16.86,
+          "txn": "T00394"
+        },
+        {
+          "day": "2026-02-18",
+          "mpg": 17.15,
+          "txn": "T00430"
+        },
+        {
+          "day": "2026-02-20",
+          "mpg": 16.8,
+          "txn": "T00458"
+        },
+        {
+          "day": "2026-02-25",
+          "mpg": 15.88,
+          "txn": "T00498"
+        },
+        {
+          "day": "2026-02-27",
+          "mpg": 16.41,
+          "txn": "T00521"
+        },
+        {
+          "day": "2026-03-04",
+          "mpg": 16.77,
+          "txn": "T00559"
+        },
+        {
+          "day": "2026-03-09",
+          "mpg": 16.86,
+          "txn": "T00609"
+        },
+        {
+          "day": "2026-03-12",
+          "mpg": 16.86,
+          "txn": "T00653"
+        },
+        {
+          "day": "2026-03-17",
+          "mpg": 16.72,
+          "txn": "T00694"
+        },
+        {
+          "day": "2026-03-20",
+          "mpg": 16.52,
+          "txn": "T00732"
+        },
+        {
+          "day": "2026-03-24",
+          "mpg": 16.45,
+          "txn": "T00756"
+        },
+        {
+          "day": "2026-03-27",
+          "mpg": 15.93,
+          "txn": "T00798"
+        },
+        {
+          "day": "2026-04-01",
+          "mpg": 16.68,
+          "txn": "T00846"
+        },
+        {
+          "day": "2026-04-03",
+          "mpg": 16.35,
+          "txn": "T00867"
+        }
+      ]
+    },
+    {
+      "vehicle": "V19",
+      "type": "pickup",
+      "department": "Delivery",
+      "mpg_min": 13.0,
+      "mpg_max": 21.0,
+      "windows": 18,
+      "first": 16.8,
+      "last": 17.5,
+      "change_pct": 4.4,
+      "slope_per_week": 0.11,
+      "below": 0,
+      "above": 0,
+      "points": [
+        {
+          "day": "2026-01-16",
+          "mpg": 16.61,
+          "txn": "T00120"
+        },
+        {
+          "day": "2026-01-22",
+          "mpg": 16.52,
+          "txn": "T00171"
+        },
+        {
+          "day": "2026-01-27",
+          "mpg": 15.91,
+          "txn": "T00212"
+        },
+        {
+          "day": "2026-01-29",
+          "mpg": 16.95,
+          "txn": "T00229"
+        },
+        {
+          "day": "2026-02-03",
+          "mpg": 18.24,
+          "txn": "T00266"
+        },
+        {
+          "day": "2026-02-05",
+          "mpg": 17.93,
+          "txn": "T00298"
+        },
+        {
+          "day": "2026-02-10",
+          "mpg": 16.28,
+          "txn": "T00344"
+        },
+        {
+          "day": "2026-02-13",
+          "mpg": 16.06,
+          "txn": "T00386"
+        },
+        {
+          "day": "2026-02-18",
+          "mpg": 16.83,
+          "txn": "T00423"
+        },
+        {
+          "day": "2026-02-20",
+          "mpg": 16.76,
+          "txn": "T00462"
+        },
+        {
+          "day": "2026-02-26",
+          "mpg": 16.4,
+          "txn": "T00516"
+        },
+        {
+          "day": "2026-03-04",
+          "mpg": 16.15,
+          "txn": "T00572"
+        },
+        {
+          "day": "2026-03-10",
+          "mpg": 17.61,
+          "txn": "T00629"
+        },
+        {
+          "day": "2026-03-13",
+          "mpg": 17.11,
+          "txn": "T00664"
+        },
+        {
+          "day": "2026-03-18",
+          "mpg": 17.41,
+          "txn": "T00709"
+        },
+        {
+          "day": "2026-03-23",
+          "mpg": 16.78,
+          "txn": "T00743"
+        },
+        {
+          "day": "2026-03-26",
+          "mpg": 18.09,
+          "txn": "T00779"
+        },
+        {
+          "day": "2026-03-31",
+          "mpg": 18.62,
+          "txn": "T00827"
+        }
+      ]
+    },
+    {
+      "vehicle": "V20",
+      "type": "cargo van",
+      "department": "Grounds",
+      "mpg_min": 13.0,
+      "mpg_max": 21.0,
+      "windows": 21,
+      "first": 16.4,
+      "last": 16.9,
+      "change_pct": 3.1,
+      "slope_per_week": 0.03,
+      "below": 0,
+      "above": 0,
+      "points": [
+        {
+          "day": "2026-01-20",
+          "mpg": 17.01,
+          "txn": "T00143"
+        },
+        {
+          "day": "2026-01-23",
+          "mpg": 17.36,
+          "txn": "T00179"
+        },
+        {
+          "day": "2026-01-28",
+          "mpg": 16.99,
+          "txn": "T00213"
+        },
+        {
+          "day": "2026-01-30",
+          "mpg": 16.27,
+          "txn": "T00252"
+        },
+        {
+          "day": "2026-02-04",
+          "mpg": 16.15,
+          "txn": "T00280"
+        },
+        {
+          "day": "2026-02-06",
+          "mpg": 15.66,
+          "txn": "T00318"
+        },
+        {
+          "day": "2026-02-10",
+          "mpg": 16.44,
+          "txn": "T00349"
+        },
+        {
+          "day": "2026-02-12",
+          "mpg": 16.0,
+          "txn": "T00371"
+        },
+        {
+          "day": "2026-02-17",
+          "mpg": 16.67,
+          "txn": "T00421"
+        },
+        {
+          "day": "2026-02-20",
+          "mpg": 17.52,
+          "txn": "T00453"
+        },
+        {
+          "day": "2026-02-25",
+          "mpg": 17.03,
+          "txn": "T00497"
+        },
+        {
+          "day": "2026-03-02",
+          "mpg": 17.48,
+          "txn": "T00538"
+        },
+        {
+          "day": "2026-03-05",
+          "mpg": 16.65,
+          "txn": "T00584"
+        },
+        {
+          "day": "2026-03-10",
+          "mpg": 17.34,
+          "txn": "T00623"
+        },
+        {
+          "day": "2026-03-12",
+          "mpg": 17.64,
+          "txn": "T00649"
+        },
+        {
+          "day": "2026-03-17",
+          "mpg": 17.47,
+          "txn": "T00682"
+        },
+        {
+          "day": "2026-03-20",
+          "mpg": 16.95,
+          "txn": "T00729"
+        },
+        {
+          "day": "2026-03-25",
+          "mpg": 16.14,
+          "txn": "T00768"
+        },
+        {
+          "day": "2026-03-27",
+          "mpg": 16.02,
+          "txn": "T00806"
+        },
+        {
+          "day": "2026-04-01",
+          "mpg": 16.67,
+          "txn": "T00840"
+        },
+        {
+          "day": "2026-04-03",
+          "mpg": 17.26,
+          "txn": "T00861"
+        }
+      ]
+    },
+    {
+      "vehicle": "V21",
+      "type": "sedan",
+      "department": "Field Service",
+      "mpg_min": 26.0,
+      "mpg_max": 38.0,
+      "windows": 17,
+      "first": 30.5,
+      "last": 30.8,
+      "change_pct": 1.0,
+      "slope_per_week": 0.05,
+      "below": 0,
+      "above": 0,
+      "points": [
+        {
+          "day": "2026-01-20",
+          "mpg": 30.77,
+          "txn": "T00135"
+        },
+        {
+          "day": "2026-01-26",
+          "mpg": 30.45,
+          "txn": "T00187"
+        },
+        {
+          "day": "2026-01-29",
+          "mpg": 30.16,
+          "txn": "T00232"
+        },
+        {
+          "day": "2026-02-03",
+          "mpg": 30.37,
+          "txn": "T00274"
+        },
+        {
+          "day": "2026-02-06",
+          "mpg": 30.83,
+          "txn": "T00308"
+        },
+        {
+          "day": "2026-02-10",
+          "mpg": 30.48,
+          "txn": "T00350"
+        },
+        {
+          "day": "2026-02-13",
+          "mpg": 31.08,
+          "txn": "T00387"
+        },
+        {
+          "day": "2026-02-18",
+          "mpg": 33.26,
+          "txn": "T00424"
+        },
+        {
+          "day": "2026-02-20",
+          "mpg": 31.55,
+          "txn": "T00459"
+        },
+        {
+          "day": "2026-02-26",
+          "mpg": 31.28,
+          "txn": "T00509"
+        },
+        {
+          "day": "2026-03-03",
+          "mpg": 29.26,
+          "txn": "T00544"
+        },
+        {
+          "day": "2026-03-06",
+          "mpg": 31.29,
+          "txn": "T00587"
+        },
+        {
+          "day": "2026-03-11",
+          "mpg": 31.17,
+          "txn": "T00636"
+        },
+        {
+          "day": "2026-03-17",
+          "mpg": 30.62,
+          "txn": "T00685"
+        },
+        {
+          "day": "2026-03-23",
+          "mpg": 30.52,
+          "txn": "T00745"
+        },
+        {
+          "day": "2026-03-27",
+          "mpg": 30.75,
+          "txn": "T00793"
+        },
+        {
+          "day": "2026-04-01",
+          "mpg": 31.96,
+          "txn": "T00837"
+        }
+      ]
+    },
+    {
+      "vehicle": "V22",
+      "type": "pickup",
+      "department": "Facilities",
+      "mpg_min": 13.0,
+      "mpg_max": 21.0,
+      "windows": 14,
+      "first": 15.5,
+      "last": 15.8,
+      "change_pct": 1.8,
+      "slope_per_week": 0.07,
+      "below": 0,
+      "above": 0,
+      "points": [
+        {
+          "day": "2026-01-20",
+          "mpg": 15.11,
+          "txn": "T00146"
+        },
+        {
+          "day": "2026-01-23",
+          "mpg": 15.92,
+          "txn": "T00176"
+        },
+        {
+          "day": "2026-01-29",
+          "mpg": 15.14,
+          "txn": "T00238"
+        },
+        {
+          "day": "2026-02-03",
+          "mpg": 16.32,
+          "txn": "T00276"
+        },
+        {
+          "day": "2026-02-17",
+          "mpg": 15.72,
+          "txn": "T00416"
+        },
+        {
+          "day": "2026-02-23",
+          "mpg": 15.13,
+          "txn": "T00477"
+        },
+        {
+          "day": "2026-02-26",
+          "mpg": 15.94,
+          "txn": "T00505"
+        },
+        {
+          "day": "2026-03-04",
+          "mpg": 16.92,
+          "txn": "T00560"
+        },
+        {
+          "day": "2026-03-10",
+          "mpg": 16.74,
+          "txn": "T00620"
+        },
+        {
+          "day": "2026-03-13",
+          "mpg": 16.63,
+          "txn": "T00662"
+        },
+        {
+          "day": "2026-03-18",
+          "mpg": 15.34,
+          "txn": "T00704"
+        },
+        {
+          "day": "2026-03-23",
+          "mpg": 15.6,
+          "txn": "T00741"
+        },
+        {
+          "day": "2026-03-27",
+          "mpg": 16.0,
+          "txn": "T00800"
+        },
+        {
+          "day": "2026-04-01",
+          "mpg": 16.35,
+          "txn": "T00831"
+        }
+      ]
+    },
+    {
+      "vehicle": "V23",
+      "type": "box truck",
+      "department": "Delivery",
+      "mpg_min": 7.0,
+      "mpg_max": 12.0,
+      "windows": 26,
+      "first": 9.0,
+      "last": 9.4,
+      "change_pct": 3.7,
+      "slope_per_week": 0.04,
+      "below": 0,
+      "above": 0,
+      "points": [
+        {
+          "day": "2026-01-14",
+          "mpg": 8.96,
+          "txn": "T00088"
+        },
+        {
+          "day": "2026-01-16",
+          "mpg": 8.94,
+          "txn": "T00115"
+        },
+        {
+          "day": "2026-01-20",
+          "mpg": 8.73,
+          "txn": "T00144"
+        },
+        {
+          "day": "2026-01-22",
+          "mpg": 9.02,
+          "txn": "T00173"
+        },
+        {
+          "day": "2026-01-26",
+          "mpg": 9.03,
+          "txn": "T00190"
+        },
+        {
+          "day": "2026-01-28",
+          "mpg": 9.44,
+          "txn": "T00218"
+        },
+        {
+          "day": "2026-01-30",
+          "mpg": 9.46,
+          "txn": "T00244"
+        },
+        {
+          "day": "2026-02-03",
+          "mpg": 9.41,
+          "txn": "T00267"
+        },
+        {
+          "day": "2026-02-05",
+          "mpg": 9.6,
+          "txn": "T00306"
+        },
+        {
+          "day": "2026-02-09",
+          "mpg": 9.64,
+          "txn": "T00325"
+        },
+        {
+          "day": "2026-02-11",
+          "mpg": 9.04,
+          "txn": "T00360"
+        },
+        {
+          "day": "2026-02-13",
+          "mpg": 9.59,
+          "txn": "T00378"
+        },
+        {
+          "day": "2026-02-17",
+          "mpg": 9.33,
+          "txn": "T00412"
+        },
+        {
+          "day": "2026-02-19",
+          "mpg": 9.91,
+          "txn": "T00446"
+        },
+        {
+          "day": "2026-02-23",
+          "mpg": 9.36,
+          "txn": "T00474"
+        },
+        {
+          "day": "2026-02-25",
+          "mpg": 10.26,
+          "txn": "T00491"
+        },
+        {
+          "day": "2026-02-27",
+          "mpg": 9.65,
+          "txn": "T00524"
+        },
+        {
+          "day": "2026-03-03",
+          "mpg": 9.75,
+          "txn": "T00546"
+        },
+        {
+          "day": "2026-03-05",
+          "mpg": 9.13,
+          "txn": "T00574"
+        },
+        {
+          "day": "2026-03-09",
+          "mpg": 9.45,
+          "txn": "T00610"
+        },
+        {
+          "day": "2026-03-11",
+          "mpg": 9.93,
+          "txn": "T00632"
+        },
+        {
+          "day": "2026-03-13",
+          "mpg": 9.57,
+          "txn": "T00668"
+        },
+        {
+          "day": "2026-03-17",
+          "mpg": 9.77,
+          "txn": "T00684"
+        },
+        {
+          "day": "2026-03-19",
+          "mpg": 8.77,
+          "txn": "T00720"
+        },
+        {
+          "day": "2026-03-23",
+          "mpg": 9.01,
+          "txn": "T00750"
+        },
+        {
+          "day": "2026-03-25",
+          "mpg": 9.27,
+          "txn": "T00764"
+        }
+      ]
+    },
+    {
+      "vehicle": "V24",
+      "type": "cargo van",
+      "department": "Grounds",
+      "mpg_min": 13.0,
+      "mpg_max": 21.0,
+      "windows": 21,
+      "first": 16.0,
+      "last": 17.0,
+      "change_pct": 5.9,
+      "slope_per_week": 0.11,
+      "below": 0,
+      "above": 0,
+      "points": [
+        {
+          "day": "2026-01-15",
+          "mpg": 16.53,
+          "txn": "T00104"
+        },
+        {
+          "day": "2026-01-20",
+          "mpg": 16.33,
+          "txn": "T00134"
+        },
+        {
+          "day": "2026-01-22",
+          "mpg": 16.11,
+          "txn": "T00169"
+        },
+        {
+          "day": "2026-01-26",
+          "mpg": 16.02,
+          "txn": "T00188"
+        },
+        {
+          "day": "2026-01-29",
+          "mpg": 15.68,
+          "txn": "T00225"
+        },
+        {
+          "day": "2026-02-02",
+          "mpg": 15.41,
+          "txn": "T00261"
+        },
+        {
+          "day": "2026-02-05",
+          "mpg": 15.58,
+          "txn": "T00302"
+        },
+        {
+          "day": "2026-02-10",
+          "mpg": 15.81,
+          "txn": "T00339"
+        },
+        {
+          "day": "2026-02-13",
+          "mpg": 16.2,
+          "txn": "T00382"
+        },
+        {
+          "day": "2026-02-17",
+          "mpg": 16.0,
+          "txn": "T00414"
+        },
+        {
+          "day": "2026-02-20",
+          "mpg": 15.96,
+          "txn": "T00461"
+        },
+        {
+          "day": "2026-02-25",
+          "mpg": 16.15,
+          "txn": "T00499"
+        },
+        {
+          "day": "2026-03-02",
+          "mpg": 17.34,
+          "txn": "T00534"
+        },
+        {
+          "day": "2026-03-05",
+          "mpg": 16.37,
+          "txn": "T00586"
+        },
+        {
+          "day": "2026-03-10",
+          "mpg": 16.96,
+          "txn": "T00627"
+        },
+        {
+          "day": "2026-03-12",
+          "mpg": 15.94,
+          "txn": "T00659"
+        },
+        {
+          "day": "2026-03-17",
+          "mpg": 17.24,
+          "txn": "T00687"
+        },
+        {
+          "day": "2026-03-20",
+          "mpg": 17.23,
+          "txn": "T00731"
+        },
+        {
+          "day": "2026-03-25",
+          "mpg": 17.18,
+          "txn": "T00774"
+        },
+        {
+          "day": "2026-03-27",
+          "mpg": 16.69,
+          "txn": "T00808"
+        },
+        {
+          "day": "2026-04-01",
+          "mpg": 16.95,
+          "txn": "T00838"
+        }
+      ]
+    },
+    {
+      "vehicle": "V25",
+      "type": "pickup",
+      "department": "Field Service",
+      "mpg_min": 13.0,
+      "mpg_max": 21.0,
+      "windows": 18,
+      "first": 16.0,
+      "last": 16.8,
+      "change_pct": 5.1,
+      "slope_per_week": 0.09,
+      "below": 0,
+      "above": 0,
+      "points": [
+        {
+          "day": "2026-01-20",
+          "mpg": 16.0,
+          "txn": "T00142"
+        },
+        {
+          "day": "2026-01-23",
+          "mpg": 15.95,
+          "txn": "T00183"
+        },
+        {
+          "day": "2026-01-28",
+          "mpg": 16.16,
+          "txn": "T00214"
+        },
+        {
+          "day": "2026-01-30",
+          "mpg": 16.15,
+          "txn": "T00246"
+        },
+        {
+          "day": "2026-02-04",
+          "mpg": 15.97,
+          "txn": "T00296"
+        },
+        {
+          "day": "2026-02-10",
+          "mpg": 15.9,
+          "txn": "T00347"
+        },
+        {
+          "day": "2026-02-13",
+          "mpg": 16.13,
+          "txn": "T00383"
+        },
+        {
+          "day": "2026-02-19",
+          "mpg": 15.72,
+          "txn": "T00437"
+        },
+        {
+          "day": "2026-02-24",
+          "mpg": 15.45,
+          "txn": "T00479"
+        },
+        {
+          "day": "2026-02-27",
+          "mpg": 16.33,
+          "txn": "T00523"
+        },
+        {
+          "day": "2026-03-04",
+          "mpg": 15.98,
+          "txn": "T00573"
+        },
+        {
+          "day": "2026-03-09",
+          "mpg": 15.79,
+          "txn": "T00613"
+        },
+        {
+          "day": "2026-03-12",
+          "mpg": 15.9,
+          "txn": "T00646"
+        },
+        {
+          "day": "2026-03-17",
+          "mpg": 16.3,
+          "txn": "T00700"
+        },
+        {
+          "day": "2026-03-20",
+          "mpg": 17.19,
+          "txn": "T00733"
+        },
+        {
+          "day": "2026-03-26",
+          "mpg": 16.89,
+          "txn": "T00780"
+        },
+        {
+          "day": "2026-03-31",
+          "mpg": 17.43,
+          "txn": "T00824"
+        },
+        {
+          "day": "2026-04-03",
+          "mpg": 16.69,
+          "txn": "T00866"
+        }
+      ]
+    },
+    {
+      "vehicle": "V26",
+      "type": "cargo van",
+      "department": "Facilities",
+      "mpg_min": 13.0,
+      "mpg_max": 21.0,
+      "windows": 18,
+      "first": 16.2,
+      "last": 17.1,
+      "change_pct": 5.5,
+      "slope_per_week": 0.11,
+      "below": 0,
+      "above": 0,
+      "points": [
+        {
+          "day": "2026-01-19",
+          "mpg": 16.77,
+          "txn": "T00126"
+        },
+        {
+          "day": "2026-01-21",
+          "mpg": 15.9,
+          "txn": "T00155"
+        },
+        {
+          "day": "2026-01-26",
+          "mpg": 16.18,
+          "txn": "T00196"
+        },
+        {
+          "day": "2026-02-10",
+          "mpg": 16.54,
+          "txn": "T00342"
+        },
+        {
+          "day": "2026-02-13",
+          "mpg": 14.73,
+          "txn": "T00388"
+        },
+        {
+          "day": "2026-02-18",
+          "mpg": 16.28,
+          "txn": "T00422"
+        },
+        {
+          "day": "2026-02-20",
+          "mpg": 16.26,
+          "txn": "T00451"
+        },
+        {
+          "day": "2026-02-24",
+          "mpg": 16.06,
+          "txn": "T00487"
+        },
+        {
+          "day": "2026-02-27",
+          "mpg": 15.66,
+          "txn": "T00532"
+        },
+        {
+          "day": "2026-03-04",
+          "mpg": 16.25,
+          "txn": "T00569"
+        },
+        {
+          "day": "2026-03-09",
+          "mpg": 17.22,
+          "txn": "T00605"
+        },
+        {
+          "day": "2026-03-12",
+          "mpg": 17.38,
+          "txn": "T00648"
+        },
+        {
+          "day": "2026-03-17",
+          "mpg": 17.1,
+          "txn": "T00688"
+        },
+        {
+          "day": "2026-03-19",
+          "mpg": 17.13,
+          "txn": "T00713"
+        },
+        {
+          "day": "2026-03-24",
+          "mpg": 17.61,
+          "txn": "T00755"
+        },
+        {
+          "day": "2026-03-26",
+          "mpg": 17.07,
+          "txn": "T00784"
+        },
+        {
+          "day": "2026-04-01",
+          "mpg": 17.48,
+          "txn": "T00834"
+        },
+        {
+          "day": "2026-04-03",
+          "mpg": 16.0,
+          "txn": "T00868"
+        }
+      ]
+    },
+    {
+      "vehicle": "V27",
+      "type": "sedan",
+      "department": "Delivery",
+      "mpg_min": 26.0,
+      "mpg_max": 38.0,
+      "windows": 19,
+      "first": 29.6,
+      "last": 30.7,
+      "change_pct": 3.7,
+      "slope_per_week": 0.13,
+      "below": 0,
+      "above": 0,
+      "points": [
+        {
+          "day": "2026-01-19",
+          "mpg": 29.01,
+          "txn": "T00125"
+        },
+        {
+          "day": "2026-01-22",
+          "mpg": 30.14,
+          "txn": "T00163"
+        },
+        {
+          "day": "2026-01-27",
+          "mpg": 30.54,
+          "txn": "T00201"
+        },
+        {
+          "day": "2026-01-29",
+          "mpg": 28.88,
+          "txn": "T00233"
+        },
+        {
+          "day": "2026-02-03",
+          "mpg": 30.77,
+          "txn": "T00275"
+        },
+        {
+          "day": "2026-02-06",
+          "mpg": 27.72,
+          "txn": "T00316"
+        },
+        {
+          "day": "2026-02-11",
+          "mpg": 29.75,
+          "txn": "T00357"
+        },
+        {
+          "day": "2026-02-16",
+          "mpg": 28.65,
+          "txn": "T00398"
+        },
+        {
+          "day": "2026-02-19",
+          "mpg": 31.63,
+          "txn": "T00442"
+        },
+        {
+          "day": "2026-02-23",
+          "mpg": 30.06,
+          "txn": "T00473"
+        },
+        {
+          "day": "2026-02-26",
+          "mpg": 30.43,
+          "txn": "T00514"
+        },
+        {
+          "day": "2026-03-03",
+          "mpg": 28.58,
+          "txn": "T00553"
+        },
+        {
+          "day": "2026-03-06",
+          "mpg": 30.05,
+          "txn": "T00596"
+        },
+        {
+          "day": "2026-03-11",
+          "mpg": 28.67,
+          "txn": "T00640"
+        },
+        {
+          "day": "2026-03-16",
+          "mpg": 29.3,
+          "txn": "T00677"
+        },
+        {
+          "day": "2026-03-19",
+          "mpg": 29.95,
+          "txn": "T00724"
+        },
+        {
+          "day": "2026-03-25",
+          "mpg": 31.4,
+          "txn": "T00770"
+        },
+        {
+          "day": "2026-03-30",
+          "mpg": 31.37,
+          "txn": "T00816"
+        },
+        {
+          "day": "2026-04-02",
+          "mpg": 31.64,
+          "txn": "T00848"
+        }
+      ]
+    },
+    {
+      "vehicle": "V28",
+      "type": "pickup",
+      "department": "Grounds",
+      "mpg_min": 13.0,
+      "mpg_max": 21.0,
+      "windows": 18,
+      "first": 16.0,
+      "last": 17.2,
+      "change_pct": 7.6,
+      "slope_per_week": 0.14,
+      "below": 0,
+      "above": 0,
+      "points": [
+        {
+          "day": "2026-01-18",
+          "mpg": 15.92,
+          "txn": "T00121"
+        },
+        {
+          "day": "2026-01-22",
+          "mpg": 16.06,
+          "txn": "T00167"
+        },
+        {
+          "day": "2026-01-27",
+          "mpg": 16.38,
+          "txn": "T00202"
+        },
+        {
+          "day": "2026-01-30",
+          "mpg": 15.97,
+          "txn": "T00248"
+        },
+        {
+          "day": "2026-02-04",
+          "mpg": 16.37,
+          "txn": "T00290"
+        },
+        {
+          "day": "2026-02-09",
+          "mpg": 15.82,
+          "txn": "T00330"
+        },
+        {
+          "day": "2026-02-12",
+          "mpg": 16.35,
+          "txn": "T00372"
+        },
+        {
+          "day": "2026-02-18",
+          "mpg": 17.23,
+          "txn": "T00428"
+        },
+        {
+          "day": "2026-02-23",
+          "mpg": 17.19,
+          "txn": "T00465"
+        },
+        {
+          "day": "2026-02-26",
+          "mpg": 16.5,
+          "txn": "T00513"
+        },
+        {
+          "day": "2026-03-03",
+          "mpg": 15.28,
+          "txn": "T00552"
+        },
+        {
+          "day": "2026-03-06",
+          "mpg": 16.43,
+          "txn": "T00592"
+        },
+        {
+          "day": "2026-03-11",
+          "mpg": 17.41,
+          "txn": "T00635"
+        },
+        {
+          "day": "2026-03-16",
+          "mpg": 17.75,
+          "txn": "T00678"
+        },
+        {
+          "day": "2026-03-19",
+          "mpg": 16.8,
+          "txn": "T00725"
+        },
+        {
+          "day": "2026-03-24",
+          "mpg": 16.96,
+          "txn": "T00757"
+        },
+        {
+          "day": "2026-03-27",
+          "mpg": 17.06,
+          "txn": "T00794"
+        },
+        {
+          "day": "2026-04-01",
+          "mpg": 17.89,
+          "txn": "T00832"
+        }
+      ]
+    },
+    {
+      "vehicle": "V29",
+      "type": "box truck",
+      "department": "Field Service",
+      "mpg_min": 7.0,
+      "mpg_max": 12.0,
+      "windows": 26,
+      "first": 9.1,
+      "last": 9.6,
+      "change_pct": 5.0,
+      "slope_per_week": 0.09,
+      "below": 0,
+      "above": 0,
+      "points": [
+        {
+          "day": "2026-01-14",
+          "mpg": 8.57,
+          "txn": "T00090"
+        },
+        {
+          "day": "2026-01-16",
+          "mpg": 9.35,
+          "txn": "T00113"
+        },
+        {
+          "day": "2026-01-20",
+          "mpg": 9.17,
+          "txn": "T00139"
+        },
+        {
+          "day": "2026-01-22",
+          "mpg": 8.8,
+          "txn": "T00174"
+        },
+        {
+          "day": "2026-01-26",
+          "mpg": 8.03,
+          "txn": "T00198"
+        },
+        {
+          "day": "2026-01-28",
+          "mpg": 9.08,
+          "txn": "T00219"
+        },
+        {
+          "day": "2026-01-30",
+          "mpg": 9.36,
+          "txn": "T00242"
+        },
+        {
+          "day": "2026-02-03",
+          "mpg": 9.32,
+          "txn": "T00273"
+        },
+        {
+          "day": "2026-02-05",
+          "mpg": 8.37,
+          "txn": "T00307"
+        },
+        {
+          "day": "2026-02-09",
+          "mpg": 8.45,
+          "txn": "T00337"
+        },
+        {
+          "day": "2026-02-11",
+          "mpg": 8.74,
+          "txn": "T00359"
+        },
+        {
+          "day": "2026-02-13",
+          "mpg": 9.38,
+          "txn": "T00384"
+        },
+        {
+          "day": "2026-02-17",
+          "mpg": 9.88,
+          "txn": "T00410"
+        },
+        {
+          "day": "2026-02-19",
+          "mpg": 9.59,
+          "txn": "T00436"
+        },
+        {
+          "day": "2026-02-23",
+          "mpg": 9.38,
+          "txn": "T00470"
+        },
+        {
+          "day": "2026-02-25",
+          "mpg": 9.27,
+          "txn": "T00494"
+        },
+        {
+          "day": "2026-02-27",
+          "mpg": 9.02,
+          "txn": "T00528"
+        },
+        {
+          "day": "2026-03-03",
+          "mpg": 9.48,
+          "txn": "T00548"
+        },
+        {
+          "day": "2026-03-05",
+          "mpg": 9.33,
+          "txn": "T00581"
+        },
+        {
+          "day": "2026-03-09",
+          "mpg": 9.6,
+          "txn": "T00615"
+        },
+        {
+          "day": "2026-03-19",
+          "mpg": 9.57,
+          "txn": "T00726"
+        },
+        {
+          "day": "2026-03-23",
+          "mpg": 9.21,
+          "txn": "T00748"
+        },
+        {
+          "day": "2026-03-25",
+          "mpg": 9.76,
+          "txn": "T00771"
+        },
+        {
+          "day": "2026-03-27",
+          "mpg": 10.52,
+          "txn": "T00789"
+        },
+        {
+          "day": "2026-03-31",
+          "mpg": 10.02,
+          "txn": "T00818"
+        },
+        {
+          "day": "2026-04-02",
+          "mpg": 9.23,
+          "txn": "T00855"
+        }
+      ]
+    },
+    {
+      "vehicle": "V30",
+      "type": "cargo van",
+      "department": "Facilities",
+      "mpg_min": 13.0,
+      "mpg_max": 21.0,
+      "windows": 20,
+      "first": 16.5,
+      "last": 16.8,
+      "change_pct": 1.8,
+      "slope_per_week": 0.05,
+      "below": 0,
+      "above": 0,
+      "points": [
+        {
+          "day": "2026-01-20",
+          "mpg": 16.36,
+          "txn": "T00137"
+        },
+        {
+          "day": "2026-01-22",
+          "mpg": 17.4,
+          "txn": "T00160"
+        },
+        {
+          "day": "2026-01-26",
+          "mpg": 16.58,
+          "txn": "T00186"
+        },
+        {
+          "day": "2026-01-29",
+          "mpg": 17.02,
+          "txn": "T00231"
+        },
+        {
+          "day": "2026-02-02",
+          "mpg": 15.78,
+          "txn": "T00264"
+        },
+        {
+          "day": "2026-02-04",
+          "mpg": 15.32,
+          "txn": "T00297"
+        },
+        {
+          "day": "2026-02-09",
+          "mpg": 16.13,
+          "txn": "T00323"
+        },
+        {
+          "day": "2026-02-11",
+          "mpg": 16.89,
+          "txn": "T00355"
+        },
+        {
+          "day": "2026-02-13",
+          "mpg": 15.98,
+          "txn": "T00390"
+        },
+        {
+          "day": "2026-02-18",
+          "mpg": 16.49,
+          "txn": "T00426"
+        },
+        {
+          "day": "2026-02-20",
+          "mpg": 16.46,
+          "txn": "T00457"
+        },
+        {
+          "day": "2026-02-24",
+          "mpg": 17.7,
+          "txn": "T00484"
+        },
+        {
+          "day": "2026-02-27",
+          "mpg": 16.27,
+          "txn": "T00531"
+        },
+        {
+          "day": "2026-03-04",
+          "mpg": 16.33,
+          "txn": "T00561"
+        },
+        {
+          "day": "2026-03-06",
+          "mpg": 15.91,
+          "txn": "T00598"
+        },
+        {
+          "day": "2026-03-11",
+          "mpg": 16.09,
+          "txn": "T00642"
+        },
+        {
+          "day": "2026-03-16",
+          "mpg": 16.8,
+          "txn": "T00675"
+        },
+        {
+          "day": "2026-03-18",
+          "mpg": 17.28,
+          "txn": "T00703"
+        },
+        {
+          "day": "2026-03-30",
+          "mpg": 16.76,
+          "txn": "T00812"
+        },
+        {
+          "day": "2026-04-01",
+          "mpg": 17.35,
+          "txn": "T00830"
+        }
+      ]
+    },
+    {
+      "vehicle": "V31",
+      "type": "pickup",
+      "department": "Delivery",
+      "mpg_min": 13.0,
+      "mpg_max": 21.0,
+      "windows": 17,
+      "first": 16.4,
+      "last": 16.8,
+      "change_pct": 2.3,
+      "slope_per_week": 0.08,
+      "below": 0,
+      "above": 0,
+      "points": [
+        {
+          "day": "2026-01-21",
+          "mpg": 16.41,
+          "txn": "T00151"
+        },
+        {
+          "day": "2026-01-26",
+          "mpg": 17.23,
+          "txn": "T00189"
+        },
+        {
+          "day": "2026-01-28",
+          "mpg": 14.98,
+          "txn": "T00224"
+        },
+        {
+          "day": "2026-02-03",
+          "mpg": 16.58,
+          "txn": "T00268"
+        },
+        {
+          "day": "2026-02-06",
+          "mpg": 16.44,
+          "txn": "T00311"
+        },
+        {
+          "day": "2026-02-11",
+          "mpg": 17.43,
+          "txn": "T00356"
+        },
+        {
+          "day": "2026-02-16",
+          "mpg": 17.15,
+          "txn": "T00395"
+        },
+        {
+          "day": "2026-02-20",
+          "mpg": 16.61,
+          "txn": "T00464"
+        },
+        {
+          "day": "2026-02-26",
+          "mpg": 17.08,
+          "txn": "T00511"
+        },
+        {
+          "day": "2026-03-04",
+          "mpg": 17.17,
+          "txn": "T00562"
+        },
+        {
+          "day": "2026-03-09",
+          "mpg": 17.24,
+          "txn": "T00611"
+        },
+        {
+          "day": "2026-03-12",
+          "mpg": 17.02,
+          "txn": "T00650"
+        },
+        {
+          "day": "2026-03-17",
+          "mpg": 16.69,
+          "txn": "T00690"
+        },
+        {
+          "day": "2026-03-23",
+          "mpg": 16.64,
+          "txn": "T00746"
+        },
+        {
+          "day": "2026-03-26",
+          "mpg": 16.81,
+          "txn": "T00781"
+        },
+        {
+          "day": "2026-03-31",
+          "mpg": 17.17,
+          "txn": "T00821"
+        },
+        {
+          "day": "2026-04-03",
+          "mpg": 17.71,
+          "txn": "T00865"
+        }
+      ]
+    },
+    {
+      "vehicle": "V32",
+      "type": "cargo van",
+      "department": "Grounds",
+      "mpg_min": 13.0,
+      "mpg_max": 21.0,
+      "windows": 22,
+      "first": 15.8,
+      "last": 16.4,
+      "change_pct": 3.7,
+      "slope_per_week": 0.1,
+      "below": 0,
+      "above": 0,
+      "points": [
+        {
+          "day": "2026-01-19",
+          "mpg": 15.37,
+          "txn": "T00127"
+        },
+        {
+          "day": "2026-01-22",
+          "mpg": 15.52,
+          "txn": "T00162"
+        },
+        {
+          "day": "2026-01-26",
+          "mpg": 15.99,
+          "txn": "T00194"
+        },
+        {
+          "day": "2026-01-29",
+          "mpg": 16.0,
+          "txn": "T00227"
+        },
+        {
+          "day": "2026-02-03",
+          "mpg": 15.8,
+          "txn": "T00270"
+        },
+        {
+          "day": "2026-02-06",
+          "mpg": 15.95,
+          "txn": "T00319"
+        },
+        {
+          "day": "2026-02-11",
+          "mpg": 15.77,
+          "txn": "T00352"
+        },
+        {
+          "day": "2026-02-13",
+          "mpg": 15.15,
+          "txn": "T00389"
+        },
+        {
+          "day": "2026-02-17",
+          "mpg": 15.04,
+          "txn": "T00417"
+        },
+        {
+          "day": "2026-02-20",
+          "mpg": 15.76,
+          "txn": "T00455"
+        },
+        {
+          "day": "2026-02-25",
+          "mpg": 16.67,
+          "txn": "T00492"
+        },
+        {
+          "day": "2026-03-02",
+          "mpg": 17.45,
+          "txn": "T00533"
+        },
+        {
+          "day": "2026-03-04",
+          "mpg": 16.81,
+          "txn": "T00565"
+        },
+        {
+          "day": "2026-03-06",
+          "mpg": 16.49,
+          "txn": "T00597"
+        },
+        {
+          "day": "2026-03-10",
+          "mpg": 15.4,
+          "txn": "T00621"
+        },
+        {
+          "day": "2026-03-12",
+          "mpg": 15.73,
+          "txn": "T00645"
+        },
+        {
+          "day": "2026-03-17",
+          "mpg": 15.78,
+          "txn": "T00689"
+        },
+        {
+          "day": "2026-03-19",
+          "mpg": 16.29,
+          "txn": "T00718"
+        },
+        {
+          "day": "2026-03-23",
+          "mpg": 17.13,
+          "txn": "T00742"
+        },
+        {
+          "day": "2026-03-26",
+          "mpg": 16.79,
+          "txn": "T00778"
+        },
+        {
+          "day": "2026-03-31",
+          "mpg": 16.55,
+          "txn": "T00828"
+        },
+        {
+          "day": "2026-04-03",
+          "mpg": 16.39,
+          "txn": "T00862"
+        }
+      ]
+    },
+    {
+      "vehicle": "V33",
+      "type": "sedan",
+      "department": "Field Service",
+      "mpg_min": 26.0,
+      "mpg_max": 38.0,
+      "windows": 16,
+      "first": 30.9,
+      "last": 31.6,
+      "change_pct": 2.3,
+      "slope_per_week": 0.15,
+      "below": 0,
+      "above": 0,
+      "points": [
+        {
+          "day": "2026-01-19",
+          "mpg": 29.13,
+          "txn": "T00132"
+        },
+        {
+          "day": "2026-01-22",
+          "mpg": 30.04,
+          "txn": "T00172"
+        },
+        {
+          "day": "2026-01-27",
+          "mpg": 31.04,
+          "txn": "T00205"
+        },
+        {
+          "day": "2026-01-30",
+          "mpg": 30.85,
+          "txn": "T00239"
+        },
+        {
+          "day": "2026-02-04",
+          "mpg": 31.01,
+          "txn": "T00285"
+        },
+        {
+          "day": "2026-02-09",
+          "mpg": 29.9,
+          "txn": "T00322"
+        },
+        {
+          "day": "2026-02-12",
+          "mpg": 30.54,
+          "txn": "T00364"
+        },
+        {
+          "day": "2026-02-17",
+          "mpg": 28.38,
+          "txn": "T00415"
+        },
+        {
+          "day": "2026-02-20",
+          "mpg": 28.65,
+          "txn": "T00460"
+        },
+        {
+          "day": "2026-02-25",
+          "mpg": 28.7,
+          "txn": "T00493"
+        },
+        {
+          "day": "2026-02-27",
+          "mpg": 29.22,
+          "txn": "T00526"
+        },
+        {
+          "day": "2026-03-04",
+          "mpg": 30.46,
+          "txn": "T00563"
+        },
+        {
+          "day": "2026-03-20",
+          "mpg": 30.17,
+          "txn": "T00736"
+        },
+        {
+          "day": "2026-03-25",
+          "mpg": 31.69,
+          "txn": "T00772"
+        },
+        {
+          "day": "2026-03-30",
+          "mpg": 32.74,
+          "txn": "T00809"
+        },
+        {
+          "day": "2026-04-02",
+          "mpg": 31.57,
+          "txn": "T00850"
+        }
+      ]
+    },
+    {
+      "vehicle": "V34",
+      "type": "pickup",
+      "department": "Facilities",
+      "mpg_min": 13.0,
+      "mpg_max": 21.0,
+      "windows": 19,
+      "first": 16.3,
+      "last": 17.6,
+      "change_pct": 8.0,
+      "slope_per_week": 0.15,
+      "below": 0,
+      "above": 0,
+      "points": [
+        {
+          "day": "2026-01-19",
+          "mpg": 16.25,
+          "txn": "T00123"
+        },
+        {
+          "day": "2026-01-22",
+          "mpg": 16.52,
+          "txn": "T00164"
+        },
+        {
+          "day": "2026-01-27",
+          "mpg": 15.93,
+          "txn": "T00204"
+        },
+        {
+          "day": "2026-01-30",
+          "mpg": 16.06,
+          "txn": "T00241"
+        },
+        {
+          "day": "2026-02-04",
+          "mpg": 16.36,
+          "txn": "T00286"
+        },
+        {
+          "day": "2026-02-09",
+          "mpg": 16.81,
+          "txn": "T00328"
+        },
+        {
+          "day": "2026-02-11",
+          "mpg": 16.79,
+          "txn": "T00358"
+        },
+        {
+          "day": "2026-02-16",
+          "mpg": 16.55,
+          "txn": "T00400"
+        },
+        {
+          "day": "2026-02-19",
+          "mpg": 17.46,
+          "txn": "T00444"
+        },
+        {
+          "day": "2026-02-24",
+          "mpg": 16.38,
+          "txn": "T00486"
+        },
+        {
+          "day": "2026-02-27",
+          "mpg": 16.81,
+          "txn": "T00530"
+        },
+        {
+          "day": "2026-03-04",
+          "mpg": 15.66,
+          "txn": "T00571"
+        },
+        {
+          "day": "2026-03-09",
+          "mpg": 17.08,
+          "txn": "T00614"
+        },
+        {
+          "day": "2026-03-13",
+          "mpg": 17.21,
+          "txn": "T00661"
+        },
+        {
+          "day": "2026-03-18",
+          "mpg": 17.14,
+          "txn": "T00705"
+        },
+        {
+          "day": "2026-03-23",
+          "mpg": 17.57,
+          "txn": "T00749"
+        },
+        {
+          "day": "2026-03-27",
+          "mpg": 17.67,
+          "txn": "T00791"
+        },
+        {
+          "day": "2026-03-31",
+          "mpg": 18.05,
+          "txn": "T00822"
+        },
+        {
+          "day": "2026-04-03",
+          "mpg": 17.68,
+          "txn": "T00864"
+        }
+      ]
+    },
+    {
+      "vehicle": "V35",
+      "type": "box truck",
+      "department": "Delivery",
+      "mpg_min": 7.0,
+      "mpg_max": 12.0,
+      "windows": 19,
+      "first": 9.4,
+      "last": 9.5,
+      "change_pct": 0.9,
+      "slope_per_week": 0.08,
+      "below": 0,
+      "above": 0,
+      "points": [
+        {
+          "day": "2026-02-11",
+          "mpg": 9.48,
+          "txn": "T00353"
+        },
+        {
+          "day": "2026-02-13",
+          "mpg": 9.42,
+          "txn": "T00392"
+        },
+        {
+          "day": "2026-02-17",
+          "mpg": 9.13,
+          "txn": "T00411"
+        },
+        {
+          "day": "2026-02-19",
+          "mpg": 9.44,
+          "txn": "T00434"
+        },
+        {
+          "day": "2026-02-23",
+          "mpg": 9.3,
+          "txn": "T00472"
+        },
+        {
+          "day": "2026-02-25",
+          "mpg": 9.6,
+          "txn": "T00496"
+        },
+        {
+          "day": "2026-02-27",
+          "mpg": 9.25,
+          "txn": "T00525"
+        },
+        {
+          "day": "2026-03-03",
+          "mpg": 10.02,
+          "txn": "T00549"
+        },
+        {
+          "day": "2026-03-05",
+          "mpg": 9.47,
+          "txn": "T00579"
+        },
+        {
+          "day": "2026-03-09",
+          "mpg": 9.88,
+          "txn": "T00604"
+        },
+        {
+          "day": "2026-03-11",
+          "mpg": 9.74,
+          "txn": "T00633"
+        },
+        {
+          "day": "2026-03-13",
+          "mpg": 9.48,
+          "txn": "T00666"
+        },
+        {
+          "day": "2026-03-17",
+          "mpg": 9.65,
+          "txn": "T00681"
+        },
+        {
+          "day": "2026-03-19",
+          "mpg": 9.43,
+          "txn": "T00715"
+        },
+        {
+          "day": "2026-03-23",
+          "mpg": 9.34,
+          "txn": "T00752"
+        },
+        {
+          "day": "2026-03-25",
+          "mpg": 8.97,
+          "txn": "T00773"
+        },
+        {
+          "day": "2026-03-27",
+          "mpg": 9.6,
+          "txn": "T00790"
+        },
+        {
+          "day": "2026-03-31",
+          "mpg": 10.58,
+          "txn": "T00820"
+        },
+        {
+          "day": "2026-04-02",
+          "mpg": 10.43,
+          "txn": "T00847"
+        }
+      ]
+    },
+    {
+      "vehicle": "V36",
+      "type": "cargo van",
+      "department": "Grounds",
+      "mpg_min": 13.0,
+      "mpg_max": 21.0,
+      "windows": 17,
+      "first": 15.7,
+      "last": 16.2,
+      "change_pct": 2.9,
+      "slope_per_week": 0.16,
+      "below": 0,
+      "above": 0,
+      "points": [
+        {
+          "day": "2026-01-15",
+          "mpg": 14.9,
+          "txn": "T00109"
+        },
+        {
+          "day": "2026-01-20",
+          "mpg": 14.58,
+          "txn": "T00147"
+        },
+        {
+          "day": "2026-01-23",
+          "mpg": 15.9,
+          "txn": "T00177"
+        },
+        {
+          "day": "2026-01-28",
+          "mpg": 15.74,
+          "txn": "T00222"
+        },
+        {
+          "day": "2026-01-30",
+          "mpg": 15.82,
+          "txn": "T00254"
+        },
+        {
+          "day": "2026-02-04",
+          "mpg": 16.01,
+          "txn": "T00284"
+        },
+        {
+          "day": "2026-02-06",
+          "mpg": 16.14,
+          "txn": "T00315"
+        },
+        {
+          "day": "2026-02-10",
+          "mpg": 16.44,
+          "txn": "T00341"
+        },
+        {
+          "day": "2026-02-12",
+          "mpg": 16.29,
+          "txn": "T00363"
+        },
+        {
+          "day": "2026-02-17",
+          "mpg": 16.98,
+          "txn": "T00413"
+        },
+        {
+          "day": "2026-02-19",
+          "mpg": 15.87,
+          "txn": "T00445"
+        },
+        {
+          "day": "2026-02-23",
+          "mpg": 15.91,
+          "txn": "T00466"
+        },
+        {
+          "day": "2026-02-26",
+          "mpg": 16.07,
+          "txn": "T00506"
+        },
+        {
+          "day": "2026-03-03",
+          "mpg": 16.71,
+          "txn": "T00551"
+        },
+        {
+          "day": "2026-03-05",
+          "mpg": 16.19,
+          "txn": "T00578"
+        },
+        {
+          "day": "2026-03-09",
+          "mpg": 16.12,
+          "txn": "T00603"
+        },
+        {
+          "day": "2026-03-12",
+          "mpg": 16.43,
+          "txn": "T00651"
+        }
+      ]
+    }
+  ],
+  "costs": {
+    "vehicle": [
+      {
+        "key": "V01",
+        "department": "Field Service",
+        "type": "pickup",
+        "miles": 5375.2,
+        "txns": 20,
+        "dollars": 1003.19,
+        "gallons": {
+          "regular": 318.6,
+          "premium": 0.0,
+          "diesel": 0.0
+        },
+        "price": {
+          "regular": 3.149
+        }
+      },
+      {
+        "key": "V02",
+        "department": "Facilities",
+        "type": "cargo van",
+        "miles": 6057.8,
+        "txns": 23,
+        "dollars": 1163.01,
+        "gallons": {
+          "regular": 369.0,
+          "premium": 0.0,
+          "diesel": 0.0
+        },
+        "price": {
+          "regular": 3.152
+        }
+      },
+      {
+        "key": "V03",
+        "department": "Delivery",
+        "type": "sedan",
+        "miles": 5360.5,
+        "txns": 20,
+        "dollars": 545.07,
+        "gallons": {
+          "regular": 173.2,
+          "premium": 0.0,
+          "diesel": 0.0
+        },
+        "price": {
+          "regular": 3.147
+        }
+      },
+      {
+        "key": "V04",
+        "department": "Grounds",
+        "type": "pickup",
+        "miles": 5204.0,
+        "txns": 21,
+        "dollars": 1028.92,
+        "gallons": {
+          "regular": 326.9,
+          "premium": 0.0,
+          "diesel": 0.0
+        },
+        "price": {
+          "regular": 3.148
+        }
+      },
+      {
+        "key": "V05",
+        "department": "Field Service",
+        "type": "box truck",
+        "miles": 8206.3,
+        "txns": 33,
+        "dollars": 3335.09,
+        "gallons": {
+          "regular": 0.0,
+          "premium": 0.0,
+          "diesel": 919.4
+        },
+        "price": {
+          "diesel": 3.627
+        }
+      },
+      {
+        "key": "V06",
+        "department": "Facilities",
+        "type": "cargo van",
+        "miles": 6289.2,
+        "txns": 24,
+        "dollars": 1200.9,
+        "gallons": {
+          "regular": 381.6,
+          "premium": 0.0,
+          "diesel": 0.0
+        },
+        "price": {
+          "regular": 3.147
+        }
+      },
+      {
+        "key": "V07",
+        "department": "Delivery",
+        "type": "cargo van",
+        "miles": 4542.0,
+        "txns": 26,
+        "dollars": 1068.08,
+        "gallons": {
+          "regular": 339.0,
+          "premium": 0.0,
+          "diesel": 0.0
+        },
+        "price": {
+          "regular": 3.151
+        }
+      },
+      {
+        "key": "V08",
+        "department": "Grounds",
+        "type": "cargo van",
+        "miles": 6287.2,
+        "txns": 26,
+        "dollars": 1301.97,
+        "gallons": {
+          "regular": 415.0,
+          "premium": 0.0,
+          "diesel": 0.0
+        },
+        "price": {
+          "regular": 3.137
+        }
+      },
+      {
+        "key": "V09",
+        "department": "Field Service",
+        "type": "sedan",
+        "miles": 5671.6,
+        "txns": 22,
+        "dollars": 715.97,
+        "gallons": {
+          "regular": 226.6,
+          "premium": 0.0,
+          "diesel": 0.0
+        },
+        "price": {
+          "regular": 3.16
+        }
+      },
+      {
+        "key": "V10",
+        "department": "Facilities",
+        "type": "pickup",
+        "miles": 5482.0,
+        "txns": 22,
+        "dollars": 1013.01,
+        "gallons": {
+          "regular": 321.7,
+          "premium": 0.0,
+          "diesel": 0.0
+        },
+        "price": {
+          "regular": 3.149
+        }
+      },
+      {
+        "key": "V11",
+        "department": "Delivery",
+        "type": "box truck",
+        "miles": 7930.9,
+        "txns": 32,
+        "dollars": 3252.76,
+        "gallons": {
+          "regular": 0.0,
+          "premium": 0.0,
+          "diesel": 896.9
+        },
+        "price": {
+          "diesel": 3.627
+        }
+      },
+      {
+        "key": "V12",
+        "department": "Grounds",
+        "type": "cargo van",
+        "miles": 6163.9,
+        "txns": 24,
+        "dollars": 1180.26,
+        "gallons": {
+          "regular": 374.8,
+          "premium": 0.0,
+          "diesel": 0.0
+        },
+        "price": {
+          "regular": 3.149
+        }
+      },
+      {
+        "key": "V13",
+        "department": "Field Service",
+        "type": "pickup",
+        "miles": 5146.1,
+        "txns": 19,
+        "dollars": 990.51,
+        "gallons": {
+          "regular": 309.9,
+          "premium": 0.0,
+          "diesel": 0.0
+        },
+        "price": {
+          "regular": 3.196
+        }
+      },
+      {
+        "key": "V14",
+        "department": "Facilities",
+        "type": "cargo van",
+        "miles": 6413.8,
+        "txns": 25,
+        "dollars": 1278.74,
+        "gallons": {
+          "regular": 391.6,
+          "premium": 0.0,
+          "diesel": 0.0
+        },
+        "price": {
+          "regular": 3.265
+        }
+      },
+      {
+        "key": "V15",
+        "department": "Delivery",
+        "type": "sedan",
+        "miles": 5494.3,
+        "txns": 20,
+        "dollars": 570.13,
+        "gallons": {
+          "regular": 175.6,
+          "premium": 0.0,
+          "diesel": 0.0
+        },
+        "price": {
+          "regular": 3.247
+        }
+      },
+      {
+        "key": "V16",
+        "department": "Grounds",
+        "type": "pickup",
+        "miles": 5673.0,
+        "txns": 20,
+        "dollars": 1043.16,
+        "gallons": {
+          "regular": 325.6,
+          "premium": 0.0,
+          "diesel": 0.0
+        },
+        "price": {
+          "regular": 3.204
+        }
+      },
+      {
+        "key": "V17",
+        "department": "Field Service",
+        "type": "box truck",
+        "miles": 7551.7,
+        "txns": 33,
+        "dollars": 3270.65,
+        "gallons": {
+          "regular": 0.0,
+          "premium": 0.0,
+          "diesel": 882.6
+        },
+        "price": {
+          "diesel": 3.706
+        }
+      },
+      {
+        "key": "V18",
+        "department": "Facilities",
+        "type": "cargo van",
+        "miles": 6185.5,
+        "txns": 24,
+        "dollars": 1242.21,
+        "gallons": {
+          "regular": 386.5,
+          "premium": 0.0,
+          "diesel": 0.0
+        },
+        "price": {
+          "regular": 3.214
+        }
+      },
+      {
+        "key": "V19",
+        "department": "Delivery",
+        "type": "pickup",
+        "miles": 5559.9,
+        "txns": 21,
+        "dollars": 1040.93,
+        "gallons": {
+          "regular": 325.2,
+          "premium": 0.0,
+          "diesel": 0.0
+        },
+        "price": {
+          "regular": 3.201
+        }
+      },
+      {
+        "key": "V20",
+        "department": "Grounds",
+        "type": "cargo van",
+        "miles": 6235.8,
+        "txns": 24,
+        "dollars": 1236.83,
+        "gallons": {
+          "regular": 386.3,
+          "premium": 0.0,
+          "diesel": 0.0
+        },
+        "price": {
+          "regular": 3.202
+        }
+      },
+      {
+        "key": "V21",
+        "department": "Field Service",
+        "type": "sedan",
+        "miles": 5341.3,
+        "txns": 21,
+        "dollars": 569.11,
+        "gallons": {
+          "regular": 177.4,
+          "premium": 0.0,
+          "diesel": 0.0
+        },
+        "price": {
+          "regular": 3.208
+        }
+      },
+      {
+        "key": "V22",
+        "department": "Facilities",
+        "type": "pickup",
+        "miles": 5179.7,
+        "txns": 20,
+        "dollars": 1102.36,
+        "gallons": {
+          "regular": 344.0,
+          "premium": 0.0,
+          "diesel": 0.0
+        },
+        "price": {
+          "regular": 3.205
+        }
+      },
+      {
+        "key": "V23",
+        "department": "Delivery",
+        "type": "box truck",
+        "miles": 8093.3,
+        "txns": 32,
+        "dollars": 3170.65,
+        "gallons": {
+          "regular": 25.6,
+          "premium": 0.0,
+          "diesel": 836.9
+        },
+        "price": {
+          "regular": 3.267,
+          "diesel": 3.689
+        }
+      },
+      {
+        "key": "V24",
+        "department": "Grounds",
+        "type": "cargo van",
+        "miles": 6347.7,
+        "txns": 24,
+        "dollars": 1247.05,
+        "gallons": {
+          "regular": 389.1,
+          "premium": 0.0,
+          "diesel": 0.0
+        },
+        "price": {
+          "regular": 3.205
+        }
+      },
+      {
+        "key": "V25",
+        "department": "Field Service",
+        "type": "pickup",
+        "miles": 5342.0,
+        "txns": 21,
+        "dollars": 1030.03,
+        "gallons": {
+          "regular": 333.4,
+          "premium": 0.0,
+          "diesel": 0.0
+        },
+        "price": {
+          "regular": 3.089
+        }
+      },
+      {
+        "key": "V26",
+        "department": "Facilities",
+        "type": "cargo van",
+        "miles": 6373.5,
+        "txns": 24,
+        "dollars": 1200.04,
+        "gallons": {
+          "regular": 387.2,
+          "premium": 0.0,
+          "diesel": 0.0
+        },
+        "price": {
+          "regular": 3.099
+        }
+      },
+      {
+        "key": "V27",
+        "department": "Delivery",
+        "type": "sedan",
+        "miles": 5523.9,
+        "txns": 22,
+        "dollars": 572.33,
+        "gallons": {
+          "regular": 185.2,
+          "premium": 0.0,
+          "diesel": 0.0
+        },
+        "price": {
+          "regular": 3.09
+        }
+      },
+      {
+        "key": "V28",
+        "department": "Grounds",
+        "type": "pickup",
+        "miles": 5090.6,
+        "txns": 21,
+        "dollars": 1015.42,
+        "gallons": {
+          "regular": 311.8,
+          "premium": 13.7,
+          "diesel": 0.0
+        },
+        "price": {
+          "regular": 3.097,
+          "premium": 3.643
+        }
+      },
+      {
+        "key": "V29",
+        "department": "Field Service",
+        "type": "box truck",
+        "miles": 7602.3,
+        "txns": 32,
+        "dollars": 3125.4,
+        "gallons": {
+          "regular": 0.0,
+          "premium": 0.0,
+          "diesel": 876.6
+        },
+        "price": {
+          "diesel": 3.565
+        }
+      },
+      {
+        "key": "V30",
+        "department": "Facilities",
+        "type": "cargo van",
+        "miles": 6391.6,
+        "txns": 26,
+        "dollars": 1259.19,
+        "gallons": {
+          "regular": 403.0,
+          "premium": 0.0,
+          "diesel": 0.0
+        },
+        "price": {
+          "regular": 3.125
+        }
+      },
+      {
+        "key": "V31",
+        "department": "Delivery",
+        "type": "pickup",
+        "miles": 5487.2,
+        "txns": 20,
+        "dollars": 1009.81,
+        "gallons": {
+          "regular": 326.6,
+          "premium": 0.0,
+          "diesel": 0.0
+        },
+        "price": {
+          "regular": 3.092
+        }
+      },
+      {
+        "key": "V32",
+        "department": "Grounds",
+        "type": "cargo van",
+        "miles": 6265.9,
+        "txns": 25,
+        "dollars": 1272.56,
+        "gallons": {
+          "regular": 411.5,
+          "premium": 0.0,
+          "diesel": 0.0
+        },
+        "price": {
+          "regular": 3.092
+        }
+      },
+      {
+        "key": "V33",
+        "department": "Field Service",
+        "type": "sedan",
+        "miles": 5403.2,
+        "txns": 23,
+        "dollars": 592.61,
+        "gallons": {
+          "regular": 180.3,
+          "premium": 9.2,
+          "diesel": 0.0
+        },
+        "price": {
+          "regular": 3.094,
+          "premium": 3.773
+        }
+      },
+      {
+        "key": "V34",
+        "department": "Facilities",
+        "type": "pickup",
+        "miles": 5482.7,
+        "txns": 22,
+        "dollars": 1068.95,
+        "gallons": {
+          "regular": 346.1,
+          "premium": 0.0,
+          "diesel": 0.0
+        },
+        "price": {
+          "regular": 3.089
+        }
+      },
+      {
+        "key": "V35",
+        "department": "Delivery",
+        "type": "box truck",
+        "miles": 5698.6,
+        "txns": 22,
+        "dollars": 2166.37,
+        "gallons": {
+          "regular": 0.0,
+          "premium": 0.0,
+          "diesel": 600.6
+        },
+        "price": {
+          "diesel": 3.607
+        }
+      },
+      {
+        "key": "V36",
+        "department": "Grounds",
+        "type": "cargo van",
+        "miles": 5066.1,
+        "txns": 22,
+        "dollars": 1049.24,
+        "gallons": {
+          "regular": 341.5,
+          "premium": 0.0,
+          "diesel": 0.0
+        },
+        "price": {
+          "regular": 3.072
+        }
+      }
+    ],
+    "department": [
+      {
+        "key": "Delivery",
+        "vehicles": 9,
+        "txns": 215,
+        "dollars": 13396.13,
+        "gallons": {
+          "regular": 1550.5,
+          "premium": 0.0,
+          "diesel": 2334.4
+        },
+        "price": {
+          "regular": 3.154,
+          "diesel": 3.644
+        }
+      },
+      {
+        "key": "Facilities",
+        "vehicles": 9,
+        "txns": 210,
+        "dollars": 10528.41,
+        "gallons": {
+          "regular": 3330.6,
+          "premium": 0.0,
+          "diesel": 0.0
+        },
+        "price": {
+          "regular": 3.161
+        }
+      },
+      {
+        "key": "Field Service",
+        "vehicles": 9,
+        "txns": 224,
+        "dollars": 14632.56,
+        "gallons": {
+          "regular": 1546.2,
+          "premium": 9.2,
+          "diesel": 2678.7
+        },
+        "price": {
+          "regular": 3.148,
+          "premium": 3.773,
+          "diesel": 3.633
+        }
+      },
+      {
+        "key": "Grounds",
+        "vehicles": 9,
+        "txns": 207,
+        "dollars": 10375.41,
+        "gallons": {
+          "regular": 3282.6,
+          "premium": 13.7,
+          "diesel": 0.0
+        },
+        "price": {
+          "regular": 3.146,
+          "premium": 3.643
+        }
+      }
+    ],
+    "month": [
+      {
+        "key": "2026-01",
+        "txns": 252,
+        "dollars": 13928.95,
+        "gallons": {
+          "regular": 2962.0,
+          "premium": 13.7,
+          "diesel": 1358.8
+        },
+        "price": {
+          "regular": 3.056,
+          "premium": 3.643,
+          "diesel": 3.553
+        }
+      },
+      {
+        "key": "2026-02",
+        "txns": 275,
+        "dollars": 15589.94,
+        "gallons": {
+          "regular": 3061.2,
+          "premium": 0.0,
+          "diesel": 1636.9
+        },
+        "price": {
+          "regular": 3.152,
+          "diesel": 3.63
+        }
+      },
+      {
+        "key": "2026-03",
+        "txns": 290,
+        "dollars": 17293.37,
+        "gallons": {
+          "regular": 3240.0,
+          "premium": 9.2,
+          "diesel": 1823.0
+        },
+        "price": {
+          "regular": 3.24,
+          "premium": 3.773,
+          "diesel": 3.709
+        }
+      },
+      {
+        "key": "2026-04",
+        "txns": 39,
+        "dollars": 2120.25,
+        "gallons": {
+          "regular": 446.7,
+          "premium": 0.0,
+          "diesel": 194.4
+        },
+        "price": {
+          "regular": 3.165,
+          "diesel": 3.634
+        }
+      }
+    ]
+  },
+  "cards": [
+    {
+      "card": "C06",
+      "vehicles": [
+        "V06"
+      ],
+      "txns": 24,
+      "findings": 1,
+      "rules": {
+        "FA005": 1
+      }
+    },
+    {
+      "card": "C07",
+      "vehicles": [
+        "V07"
+      ],
+      "txns": 26,
+      "findings": 7,
+      "rules": {
+        "FA003": 7
+      }
+    },
+    {
+      "card": "C09",
+      "vehicles": [
+        "V09"
+      ],
+      "txns": 22,
+      "findings": 5,
+      "rules": {
+        "FA001": 5
+      }
+    },
+    {
+      "card": "C10",
+      "vehicles": [
+        "V10"
+      ],
+      "txns": 22,
+      "findings": 1,
+      "rules": {
+        "FA002": 1
+      }
+    },
+    {
+      "card": "C11",
+      "vehicles": [
+        "V11"
+      ],
+      "txns": 32,
+      "findings": 2,
+      "rules": {
+        "FA001": 1,
+        "FA005": 1
+      }
+    },
+    {
+      "card": "C14",
+      "vehicles": [
+        "V14"
+      ],
+      "txns": 25,
+      "findings": 2,
+      "rules": {
+        "FA004": 1,
+        "FA010": 1
+      }
+    },
+    {
+      "card": "C15",
+      "vehicles": [
+        "V15"
+      ],
+      "txns": 20,
+      "findings": 3,
+      "rules": {
+        "FA004": 1,
+        "FA005": 1,
+        "FA010": 1
+      }
+    },
+    {
+      "card": "C16",
+      "vehicles": [
+        "V16"
+      ],
+      "txns": 20,
+      "findings": 1,
+      "rules": {
+        "FA008": 1
+      }
+    },
+    {
+      "card": "C17",
+      "vehicles": [
+        "V17"
+      ],
+      "txns": 33,
+      "findings": 1,
+      "rules": {
+        "FA007": 1
+      }
+    },
+    {
+      "card": "C20",
+      "vehicles": [
+        "V20"
+      ],
+      "txns": 24,
+      "findings": 1,
+      "rules": {
+        "FA008": 1
+      }
+    },
+    {
+      "card": "C21",
+      "vehicles": [
+        "V21"
+      ],
+      "txns": 21,
+      "findings": 1,
+      "rules": {
+        "FA007": 1
+      }
+    },
+    {
+      "card": "C22",
+      "vehicles": [
+        "V22"
+      ],
+      "txns": 20,
+      "findings": 1,
+      "rules": {
+        "FA002": 1
+      }
+    },
+    {
+      "card": "C23",
+      "vehicles": [
+        "V23"
+      ],
+      "txns": 32,
+      "findings": 2,
+      "rules": {
+        "FA004": 1,
+        "FA006": 1
+      }
+    },
+    {
+      "card": "C28",
+      "vehicles": [
+        "V28"
+      ],
+      "txns": 21,
+      "findings": 3,
+      "rules": {
+        "FA004": 1,
+        "FA006": 1,
+        "FA008": 1
+      }
+    },
+    {
+      "card": "C30",
+      "vehicles": [
+        "V30",
+        "V31"
+      ],
+      "txns": 46,
+      "findings": 2,
+      "rules": {
+        "FA002": 1,
+        "FA010": 1
+      }
+    },
+    {
+      "card": "C33",
+      "vehicles": [
+        "V33"
+      ],
+      "txns": 23,
+      "findings": 2,
+      "rules": {
+        "FA006": 1,
+        "FA007": 1
+      }
+    },
+    {
+      "card": "C36",
+      "vehicles": [
+        "V36"
+      ],
+      "txns": 22,
+      "findings": 2,
+      "rules": {
+        "FA009": 2
+      }
+    }
+  ],
+  "findings": [
+    {
+      "line": 122,
+      "txn": "T00121",
+      "vehicle": "V28",
+      "rule": "FA004",
+      "severity": "review",
+      "field": "timestamp",
+      "text": "Sun 07:17, outside shift 06:00 to 19:00 on working days; no telematics activity that day",
+      "savings_if_confirmed": 0.0
+    },
+    {
+      "line": 168,
+      "txn": "T00167",
+      "vehicle": "V28",
+      "rule": "FA006",
+      "severity": "review",
+      "field": "grade",
+      "text": "premium bought for a vehicle that takes regular",
+      "savings_if_confirmed": 7.8
+    },
+    {
+      "line": 201,
+      "txn": "T00200",
+      "vehicle": "V26",
+      "rule": "DQ003",
+      "severity": "error",
+      "field": "unit_price",
+      "text": "unreadable or blank: unit_price",
+      "savings_if_confirmed": 0.0
+    },
+    {
+      "line": 235,
+      "txn": "T00234",
+      "vehicle": "V030",
+      "rule": "DQ002",
+      "severity": "error",
+      "field": "vehicle",
+      "text": "vehicle 'V030' is not in the vehicles file",
+      "savings_if_confirmed": 0.0
+    },
+    {
+      "line": 249,
+      "txn": "T00248",
+      "vehicle": "V28",
+      "rule": "FA008",
+      "severity": "review",
+      "field": "odometer",
+      "text": "entered 44641, below the previous entry 44846",
+      "savings_if_confirmed": 0.0
+    },
+    {
+      "line": 278,
+      "txn": "T00277",
+      "vehicle": "V22",
+      "rule": "FA002",
+      "severity": "review",
+      "field": "gallons",
+      "text": "10.384 gallons 0 telematics miles after fill T00276 on 2026-02-03; at 13 MPG those miles burn 0.0 gallons",
+      "savings_if_confirmed": 32.28
+    },
+    {
+      "line": 382,
+      "txn": "T00381",
+      "vehicle": "V99",
+      "rule": "DQ002",
+      "severity": "error",
+      "field": "vehicle",
+      "text": "vehicle 'V99' is not in the vehicles file",
+      "savings_if_confirmed": 0.0
+    },
+    {
+      "line": 420,
+      "txn": "T00418",
+      "vehicle": "V01",
+      "rule": "DQ006",
+      "severity": "error",
+      "field": "txn",
+      "text": "transaction id T00418 already appears on an earlier row",
+      "savings_if_confirmed": 0.0
+    },
+    {
+      "line": 426,
+      "txn": "T00425",
+      "vehicle": "V21",
+      "rule": "FA007",
+      "severity": "review",
+      "field": "amount",
+      "text": "same card, merchant M09 and amount 21.46 as T00424 0.666667 minutes earlier",
+      "savings_if_confirmed": 21.46
+    },
+    {
+      "line": 433,
+      "txn": "T00432",
+      "vehicle": "V28",
+      "rule": "DQ001",
+      "severity": "error",
+      "field": "timestamp",
+      "text": "'02/18/2026 08:26' is not YYYY-MM-DDTHH:MM:SS with an optional offset",
+      "savings_if_confirmed": 0.0
+    },
+    {
+      "line": 441,
+      "txn": "T00440",
+      "vehicle": "V09",
+      "rule": "FA001",
+      "severity": "review",
+      "field": "gallons",
+      "text": "17.184 gallons into a 14 gallon tank (5% tolerance)",
+      "savings_if_confirmed": 10.31
+    },
+    {
+      "line": 513,
+      "txn": "T00512",
+      "vehicle": "V17",
+      "rule": "FA007",
+      "severity": "review",
+      "field": "amount",
+      "text": "same card, merchant M19 and amount 93.07 as T00510 5.73333 minutes earlier",
+      "savings_if_confirmed": 93.07
+    },
+    {
+      "line": 521,
+      "txn": "T00520",
+      "vehicle": "V09",
+      "rule": "FA001",
+      "severity": "review",
+      "field": "gallons",
+      "text": "16.566 gallons into a 14 gallon tank (5% tolerance)",
+      "savings_if_confirmed": 8.23
+    },
+    {
+      "line": 525,
+      "txn": "T00524",
+      "vehicle": "V23",
+      "rule": "FA006",
+      "severity": "review",
+      "field": "grade",
+      "text": "regular bought for a vehicle that takes diesel",
+      "savings_if_confirmed": 0.0
+    },
+    {
+      "line": 528,
+      "txn": "T00527",
+      "vehicle": "V33",
+      "rule": "FA007",
+      "severity": "review",
+      "field": "amount",
+      "text": "same card, merchant M16 and amount 21.68 as T00526 2.5 minutes earlier",
+      "savings_if_confirmed": 21.68
+    },
+    {
+      "line": 543,
+      "txn": "T00542",
+      "vehicle": "V15",
+      "rule": "FA004",
+      "severity": "review",
+      "field": "timestamp",
+      "text": "Mon 20:53, outside shift 06:00 to 19:00 on working days; telematics active 06:35 to 17:16 that day, outside that span",
+      "savings_if_confirmed": 0.0
+    },
+    {
+      "line": 543,
+      "txn": "T00542",
+      "vehicle": "V15",
+      "rule": "FA005",
+      "severity": "review",
+      "field": "merchant",
+      "text": "merchant M21 is 79.4 miles from base and 71.5 miles outside that day's route box",
+      "savings_if_confirmed": 0.0
+    },
+    {
+      "line": 565,
+      "txn": "T00564",
+      "vehicle": "V33",
+      "rule": "DQ005",
+      "severity": "error",
+      "field": "amount",
+      "text": "amount 42.72 but 9.176 gallons at 3.169 is 29.08",
+      "savings_if_confirmed": 0.0
+    },
+    {
+      "line": 569,
+      "txn": "T00568",
+      "vehicle": "V11",
+      "rule": "FA001",
+      "severity": "review",
+      "field": "gallons",
+      "text": "49.781 gallons into a 40 gallon tank (5% tolerance)",
+      "savings_if_confirmed": 36.28
+    },
+    {
+      "line": 575,
+      "txn": "T00574",
+      "vehicle": "V23",
+      "rule": "FA004",
+      "severity": "review",
+      "field": "timestamp",
+      "text": "Thu 04:40, outside shift 06:00 to 19:00 on working days; telematics active 07:08 to 18:04 that day, outside that span",
+      "savings_if_confirmed": 0.0
+    },
+    {
+      "line": 586,
+      "txn": "T00585",
+      "vehicle": "V15",
+      "rule": "FA010",
+      "severity": "review",
+      "field": "unit_price",
+      "text": "4.139 a gallon of regular, 26.6% above the median 3.269 of 4 other fills within 30 miles that day",
+      "savings_if_confirmed": 6.87
+    },
+    {
+      "line": 596,
+      "txn": "T00595",
+      "vehicle": "V09",
+      "rule": "FA001",
+      "severity": "review",
+      "field": "gallons",
+      "text": "17.095 gallons into a 14 gallon tank (5% tolerance)",
+      "savings_if_confirmed": 9.99
+    },
+    {
+      "line": 602,
+      "txn": "T00601",
+      "vehicle": "V32",
+      "rule": "DQ001",
+      "severity": "error",
+      "field": "timestamp",
+      "text": "'2026-02-30T11:06:00-06:00' is not a real date and time",
+      "savings_if_confirmed": 0.0
+    },
+    {
+      "line": 613,
+      "txn": "T00612",
+      "vehicle": "V07",
+      "rule": "FA003",
+      "severity": "review",
+      "field": "gallons",
+      "text": "12.8 MPG over the 3 fills to this one (538.1 miles, 41.9 gallons); expected 13 to 21",
+      "savings_if_confirmed": 2.41
+    },
+    {
+      "line": 618,
+      "txn": "T00617",
+      "vehicle": "V29",
+      "rule": "DQ005",
+      "severity": "error",
+      "field": "amount",
+      "text": "amount 93.34 but 23.42 gallons at 3.649 is 85.46",
+      "savings_if_confirmed": 0.0
+    },
+    {
+      "line": 619,
+      "txn": "T00618",
+      "vehicle": "V10",
+      "rule": "FA002",
+      "severity": "review",
+      "field": "gallons",
+      "text": "8.569 gallons 0 telematics miles after fill T00616 on 2026-03-09; at 13 MPG those miles burn 0.0 gallons",
+      "savings_if_confirmed": 27.67
+    },
+    {
+      "line": 631,
+      "txn": "T00630",
+      "vehicle": "V17",
+      "rule": "DQ004",
+      "severity": "error",
+      "field": "gallons",
+      "text": "gallons -26.781 is not above zero (a reversal or credit belongs in its own feed)",
+      "savings_if_confirmed": 0.0
+    },
+    {
+      "line": 639,
+      "txn": "T00638",
+      "vehicle": "V01",
+      "rule": "DQ003",
+      "severity": "error",
+      "field": "gallons",
+      "text": "unreadable or blank: gallons",
+      "savings_if_confirmed": 0.0
+    },
+    {
+      "line": 677,
+      "txn": "T00676",
+      "vehicle": "V07",
+      "rule": "FA003",
+      "severity": "review",
+      "field": "gallons",
+      "text": "12.6 MPG over the 3 fills to this one (508 miles, 40.4 gallons); expected 13 to 21",
+      "savings_if_confirmed": 1.29
+    },
+    {
+      "line": 681,
+      "txn": "T00680",
+      "vehicle": "V09",
+      "rule": "FA001",
+      "severity": "review",
+      "field": "gallons",
+      "text": "17.783 gallons into a 14 gallon tank (5% tolerance)",
+      "savings_if_confirmed": 12.18
+    },
+    {
+      "line": 696,
+      "txn": "T00695",
+      "vehicle": "V14",
+      "rule": "FA010",
+      "severity": "review",
+      "field": "unit_price",
+      "text": "4.239 a gallon of regular, 29.7% above the median 3.269 of 6 other fills within 30 miles that day",
+      "savings_if_confirmed": 20.96
+    },
+    {
+      "line": 699,
+      "txn": "T00698",
+      "vehicle": "V33",
+      "rule": "FA006",
+      "severity": "review",
+      "field": "grade",
+      "text": "premium bought for a vehicle that takes regular",
+      "savings_if_confirmed": 5.13
+    },
+    {
+      "line": 702,
+      "txn": "T00701",
+      "vehicle": "V36",
+      "rule": "FA009",
+      "severity": "review",
+      "field": "vehicle",
+      "text": "V36 is in service the start to 2026-03-13; card C36 was used for it on 2026-03-17",
+      "savings_if_confirmed": 35.02
+    },
+    {
+      "line": 709,
+      "txn": "T00708",
+      "vehicle": "V30",
+      "rule": "FA002",
+      "severity": "review",
+      "field": "gallons",
+      "text": "6 gallons 0 telematics miles after fill T00703 on 2026-03-18; at 13 MPG those miles burn 0.0 gallons",
+      "savings_if_confirmed": 18.95
+    },
+    {
+      "line": 722,
+      "txn": "T00721",
+      "vehicle": "V07",
+      "rule": "FA003",
+      "severity": "review",
+      "field": "gallons",
+      "text": "12.3 MPG over the 3 fills to this one (584 miles, 47.5 gallons); expected 13 to 21",
+      "savings_if_confirmed": 6.38
+    },
+    {
+      "line": 736,
+      "txn": "T00735",
+      "vehicle": "V16",
+      "rule": "FA008",
+      "severity": "review",
+      "field": "odometer",
+      "text": "entered 31151 but telematics read 22052.3 to 22154.1 that day",
+      "savings_if_confirmed": 0.0
+    },
+    {
+      "line": 740,
+      "txn": "T00739",
+      "vehicle": "V07",
+      "rule": "FA003",
+      "severity": "review",
+      "field": "gallons",
+      "text": "12.8 MPG over the 3 fills to this one (523.4 miles, 40.9 gallons); expected 13 to 21",
+      "savings_if_confirmed": 0.0
+    },
+    {
+      "line": 754,
+      "txn": "T00753",
+      "vehicle": "V06",
+      "rule": "FA005",
+      "severity": "review",
+      "field": "merchant",
+      "text": "merchant M15 is 79.4 miles from base and 73.1 miles outside that day's route box",
+      "savings_if_confirmed": 0.0
+    },
+    {
+      "line": 761,
+      "txn": "T00760",
+      "vehicle": "V09",
+      "rule": "FA001",
+      "severity": "review",
+      "field": "gallons",
+      "text": "16.705 gallons into a 14 gallon tank (5% tolerance)",
+      "savings_if_confirmed": 8.68
+    },
+    {
+      "line": 764,
+      "txn": "T00763",
+      "vehicle": "V14",
+      "rule": "FA004",
+      "severity": "review",
+      "field": "timestamp",
+      "text": "Tue 21:26, outside shift 06:00 to 19:00 on working days; telematics active 06:52 to 16:25 that day, outside that span",
+      "savings_if_confirmed": 0.0
+    },
+    {
+      "line": 766,
+      "txn": "T00765",
+      "vehicle": "V11",
+      "rule": "FA005",
+      "severity": "review",
+      "field": "merchant",
+      "text": "merchant M17 is 70.7 miles from base and 57.7 miles outside that day's route box",
+      "savings_if_confirmed": 0.0
+    },
+    {
+      "line": 767,
+      "txn": "T00766",
+      "vehicle": "V30",
+      "rule": "FA010",
+      "severity": "review",
+      "field": "unit_price",
+      "text": "4.149 a gallon of regular, 28.9% above the median 3.219 of 5 other fills within 30 miles that day",
+      "savings_if_confirmed": 13.73
+    },
+    {
+      "line": 769,
+      "txn": "T00768",
+      "vehicle": "V20",
+      "rule": "FA008",
+      "severity": "review",
+      "field": "odometer",
+      "text": "entered 70356 but telematics read 69240.4 to 69364.9 that day",
+      "savings_if_confirmed": 0.0
+    },
+    {
+      "line": 777,
+      "txn": "T00776",
+      "vehicle": "V36",
+      "rule": "FA009",
+      "severity": "review",
+      "field": "vehicle",
+      "text": "V36 is in service the start to 2026-03-13; card C36 was used for it on 2026-03-25",
+      "savings_if_confirmed": 34.64
+    },
+    {
+      "line": 784,
+      "txn": "T00783",
+      "vehicle": "V07",
+      "rule": "FA003",
+      "severity": "review",
+      "field": "gallons",
+      "text": "11.9 MPG over the 3 fills to this one (584.3 miles, 49.3 gallons); expected 13 to 21",
+      "savings_if_confirmed": 13.02
+    },
+    {
+      "line": 788,
+      "txn": "T00787",
+      "vehicle": "V08",
+      "rule": "DQ004",
+      "severity": "error",
+      "field": "gallons",
+      "text": "gallons -18.547 is not above zero (a reversal or credit belongs in its own feed)",
+      "savings_if_confirmed": 0.0
+    },
+    {
+      "line": 798,
+      "txn": "T00796",
+      "vehicle": "V23",
+      "rule": "DQ006",
+      "severity": "error",
+      "field": "txn",
+      "text": "transaction id T00796 already appears on an earlier row",
+      "savings_if_confirmed": 0.0
+    },
+    {
+      "line": 812,
+      "txn": "T00811",
+      "vehicle": "V07",
+      "rule": "FA003",
+      "severity": "review",
+      "field": "gallons",
+      "text": "12.6 MPG over the 3 fills to this one (518 miles, 41.0 gallons); expected 13 to 21",
+      "savings_if_confirmed": 0.0
+    },
+    {
+      "line": 858,
+      "txn": "T00857",
+      "vehicle": "V07",
+      "rule": "FA003",
+      "severity": "review",
+      "field": "gallons",
+      "text": "11.0 MPG over the 3 fills to this one (588.2 miles, 53.2 gallons); expected 13 to 21",
+      "savings_if_confirmed": 16.14
+    }
+  ]
+}

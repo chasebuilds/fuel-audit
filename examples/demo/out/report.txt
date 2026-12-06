@@ -1,0 +1,101 @@
+fuel-audit 0.1.0
+All data is synthetic: Synthetic Fleet Co. (fictional). Every finding is a pattern to review, not a conclusion about what happened or who did it; savings are potential, only if a pattern is confirmed. Thresholds are local policy examples.
+
+Policy: Example fleet fuel policy
+Rows 868, analyzed 856, left out for a data error 12 (12 data findings)
+Review findings 37 on 36 transactions in 32 vehicle-weeks (1 with more than one pattern)
+Spend $48,932.51; gallons 9,709.9 regular, 22.8 premium, 5,013.1 diesel; telematics miles 215,520.3
+Potential savings if confirmed $464.17 (each transaction counted once)
+Not checked: odometer not entered 76, no telematics that day 19, price without enough nearby fills 348, far merchant without a route box 0; MPG windows scored 696, skipped 47
+
+Story: Vehicle V07 (cargo van, Delivery): MPG fell steadily from 16.4 to 12.6 (23.2% lower, a least-squares trend of -0.52 MPG a week over 23 fill windows from 2026-01-15 to 2026-04-02) and has stayed below its expected 13 to 21 MPG since 2026-03-16. Its fills stayed normal size: the median fill is 49.7% of the tank, the largest 90.4%, and none over capacity. A steady fall with ordinary fills is a pattern to review with maintenance first (tyre pressure, a dragging brake or a fuel system leak are common causes). Separately, card C09 shows 5 fills over tank capacity, on vehicle V09, and none of that vehicle's 8 scored MPG windows is out of range (windows holding an over-capacity fill are not scored): a different pattern on a different card and vehicle, to review on its own.
+
+Review queue (top 15): distinct patterns per vehicle-week
+rank  vehicle  week      patterns  findings  rules              savings
+1     V15      2026-W10  3         3         FA004 FA005 FA010  $6.87
+2     V07      2026-W14  1         2         FA003              $16.14
+3     V07      2026-W13  1         2         FA003              $13.02
+4     V07      2026-W12  1         2         FA003              $7.67
+5     V17      2026-W09  1         1         FA007              $93.07
+6     V11      2026-W10  1         1         FA001              $36.28
+7     V36      2026-W12  1         1         FA009              $35.02
+8     V36      2026-W13  1         1         FA009              $34.64
+9     V22      2026-W06  1         1         FA002              $32.28
+10    V10      2026-W11  1         1         FA002              $27.67
+11    V33      2026-W09  1         1         FA007              $21.68
+12    V21      2026-W08  1         1         FA007              $21.46
+13    V14      2026-W12  1         1         FA010              $20.96
+14    V30      2026-W12  1         1         FA002              $18.95
+15    V30      2026-W13  1         1         FA010              $13.73
+
+MPG by vehicle (fill windows; first and last third medians)
+vehicle  type       range  windows  first  last  change %  per week  below  above
+V01      pickup     13-21  11       16.2   16.4  1         0.07      0      0
+V02      cargo van  13-21  20       16.4   16.8  2         0.04      0      0
+V03      sedan      26-38  17       29.3   31.1  6         0.32      0      0
+V04      pickup     13-21  18       16.3   17.4  7         0.2       0      0
+V05      box truck  7-12   30       8.9    9.2   3.2       0.04      0      0
+V06      cargo van  13-21  21       16.3   16.4  0.7       0.12      0      0
+V07      cargo van  13-21  23       16.4   12.6  -23.2     -0.52     7      0
+V08      cargo van  13-21  20       15.6   16.2  4.3       0.12      0      0
+V09      sedan      26-38  8        30.2   29.9  -1.3      -0.16     0      0
+V10      pickup     13-21  16       16.9   16.8  -0.7      -0.01     0      0
+V11      box truck  7-12   26       8.6    9.2   5.9       0.05      0      0
+V12      cargo van  13-21  21       15.8   16.8  5.8       0.14      0      0
+V13      pickup     13-21  16       16.6   17.2  3.8       0.11      0      0
+V14      cargo van  13-21  22       16     16.5  3.5       0.11      0      0
+V15      sedan      26-38  17       30.7   31.9  4.2       0.18      0      0
+V16      pickup     13-21  17       16.8   17    1.1       0.03      0      0
+V17      box truck  7-12   26       9.2    9.7   5.6       0.05      0      0
+V18      cargo van  13-21  21       16.4   16.5  1         0.03      0      0
+V19      pickup     13-21  18       16.8   17.5  4.4       0.11      0      0
+V20      cargo van  13-21  21       16.4   16.9  3.1       0.03      0      0
+V21      sedan      26-38  17       30.5   30.8  1         0.05      0      0
+V22      pickup     13-21  14       15.5   15.8  1.8       0.07      0      0
+V23      box truck  7-12   26       9      9.4   3.7       0.04      0      0
+V24      cargo van  13-21  21       16     17    5.9       0.11      0      0
+V25      pickup     13-21  18       16     16.8  5.1       0.09      0      0
+V26      cargo van  13-21  18       16.2   17.1  5.5       0.11      0      0
+V27      sedan      26-38  19       29.6   30.7  3.7       0.13      0      0
+V28      pickup     13-21  18       16     17.2  7.6       0.14      0      0
+V29      box truck  7-12   26       9.1    9.6   5         0.09      0      0
+V30      cargo van  13-21  20       16.5   16.8  1.8       0.05      0      0
+V31      pickup     13-21  17       16.4   16.8  2.3       0.08      0      0
+V32      cargo van  13-21  22       15.8   16.4  3.7       0.1       0      0
+V33      sedan      26-38  16       30.9   31.6  2.3       0.15      0      0
+V34      pickup     13-21  19       16.3   17.6  8         0.15      0      0
+V35      box truck  7-12   19       9.4    9.5   0.9       0.08      0      0
+V36      cargo van  13-21  17       15.7   16.2  2.9       0.16      0      0
+
+Cost by department
+department     txns  dollars     gallons
+Delivery       215   $13,396.13  1,550.5 regular, 2,334.4 diesel
+Facilities     210   $10,528.41  3,330.6 regular
+Field Service  224   $14,632.56  1,546.2 regular, 9.2 premium, 2,678.7 diesel
+Grounds        207   $10,375.41  3,282.6 regular, 13.7 premium
+
+Cost by month
+month    txns  dollars     gallons
+2026-01  252   $13,928.95  2,962.0 regular, 13.7 premium, 1,358.8 diesel
+2026-02  275   $15,589.94  3,061.2 regular, 1,636.9 diesel
+2026-03  290   $17,293.37  3,240.0 regular, 9.2 premium, 1,823.0 diesel
+2026-04  39    $2,120.25   446.7 regular, 194.4 diesel
+
+Findings by rule (potential savings if confirmed; a transaction can carry more than one)
+rule   severity  count  savings        title
+DQ001  error     2      -              Unreadable timestamp
+DQ002  error     2      -              Unknown vehicle
+DQ003  error     2      -              Unreadable value
+DQ004  error     2      -              Gallons zero or negative
+DQ005  error     2      -              Amount is not gallons times unit price
+DQ006  error     2      -              Duplicate transaction id
+FA001  review    6      $85.67         Gallons over tank capacity
+FA002  review    3      $78.90         Fill too close to the previous one for the miles driven
+FA003  review    7      $39.24         MPG between fills outside the vehicle's range
+FA004  review    4      not estimated  Fill outside shift hours or on a weekend
+FA005  review    3      not estimated  Merchant far from base and from the day's route
+FA006  review    3      $12.93         Fuel grade differs from the vehicle's
+FA007  review    3      $136.21        Possible duplicate swipe
+FA008  review    3      not estimated  Odometer entry disagrees with telematics or goes backwards
+FA009  review    2      $69.66         Card used on a vehicle not in service
+FA010  review    3      $41.56         Price per gallon far above the area's median that day

@@ -1,0 +1,38 @@
+# fuel-audit policy. These are LOCAL POLICY EXAMPLES for Synthetic Fleet Co. (fictional).
+# Every number is a choice a fleet might make, not a standard. A transaction outside one of
+# them is a pattern to review, never a conclusion. Edit them to match your own fleet.
+
+[policy]
+name = "Example fleet fuel policy"
+# Fills are expected inside shift hours (wall clock at the pump) on working days (FA004).
+shift_start = "06:00"
+shift_end = "19:00"
+weekend_days = ["Sat", "Sun"]
+# Gallons above the tank size by more than this percent (FA001).
+tank_tolerance_pct = 5
+# A fill of more than close_fill_gallons within close_fill_miles telematics miles of the
+# vehicle's previous fill (FA002).
+close_fill_miles = 30
+close_fill_gallons = 5
+# MPG is measured over this many fills (FA003); see the README for the method.
+mpg_window_fills = 3
+# A merchant this far from base AND this far outside the day's route box (FA005).
+far_from_base_miles = 40
+route_margin_miles = 10
+# Same card, same merchant, same amount within this many minutes (FA007).
+duplicate_minutes = 10
+# Odometer entry outside the day's telematics start to end by more than this (FA008).
+odometer_tolerance_miles = 25
+# Price per gallon above the median of the same grade, the same day, within price_area_miles,
+# by more than price_above_median_pct, when at least price_min_n other fills compare (FA010).
+price_area_miles = 30
+price_above_median_pct = 12
+price_min_n = 3
+# Amount may differ from gallons times unit price by this many dollars of rounding (DQ005).
+amount_tolerance = 0.02
+# Story finder: the fewest scored MPG windows a vehicle needs, the smallest fall in MPG (first
+# third of its windows against the last third, percent), and the fewest over-capacity fills on
+# one card worth naming.
+story_min_windows = 8
+story_min_drop_pct = 15
+story_min_card_fills = 3

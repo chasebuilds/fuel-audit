@@ -1,0 +1,50 @@
+line,txn,vehicle,card,driver,rule,severity,field,savings_if_confirmed,text
+122,T00121,V28,C28,D028,FA004,review,timestamp,0.00,"Sun 07:17, outside shift 06:00 to 19:00 on working days; no telematics activity that day"
+168,T00167,V28,C28,D028,FA006,review,grade,7.80,premium bought for a vehicle that takes regular
+201,T00200,V26,C26,D026,DQ003,error,unit_price,0.00,unreadable or blank: unit_price
+235,T00234,V030,C30,D030,DQ002,error,vehicle,0.00,vehicle 'V030' is not in the vehicles file
+249,T00248,V28,C28,D028,FA008,review,odometer,0.00,"entered 44641, below the previous entry 44846"
+278,T00277,V22,C22,D022,FA002,review,gallons,32.28,10.384 gallons 0 telematics miles after fill T00276 on 2026-02-03; at 13 MPG those miles burn 0.0 gallons
+382,T00381,V99,C13,D013,DQ002,error,vehicle,0.00,vehicle 'V99' is not in the vehicles file
+420,T00418,V01,C01,D001,DQ006,error,txn,0.00,transaction id T00418 already appears on an earlier row
+426,T00425,V21,C21,D021,FA007,review,amount,21.46,"same card, merchant M09 and amount 21.46 as T00424 0.666667 minutes earlier"
+433,T00432,V28,C28,D028,DQ001,error,timestamp,0.00,'02/18/2026 08:26' is not YYYY-MM-DDTHH:MM:SS with an optional offset
+441,T00440,V09,C09,D009,FA001,review,gallons,10.31,17.184 gallons into a 14 gallon tank (5% tolerance)
+513,T00512,V17,C17,D017,FA007,review,amount,93.07,"same card, merchant M19 and amount 93.07 as T00510 5.73333 minutes earlier"
+521,T00520,V09,C09,D009,FA001,review,gallons,8.23,16.566 gallons into a 14 gallon tank (5% tolerance)
+525,T00524,V23,C23,D023,FA006,review,grade,0.00,regular bought for a vehicle that takes diesel
+528,T00527,V33,C33,D033,FA007,review,amount,21.68,"same card, merchant M16 and amount 21.68 as T00526 2.5 minutes earlier"
+543,T00542,V15,C15,D015,FA004,review,timestamp,0.00,"Mon 20:53, outside shift 06:00 to 19:00 on working days; telematics active 06:35 to 17:16 that day, outside that span"
+543,T00542,V15,C15,D015,FA005,review,merchant,0.00,merchant M21 is 79.4 miles from base and 71.5 miles outside that day's route box
+565,T00564,V33,C33,D033,DQ005,error,amount,0.00,amount 42.72 but 9.176 gallons at 3.169 is 29.08
+569,T00568,V11,C11,D011,FA001,review,gallons,36.28,49.781 gallons into a 40 gallon tank (5% tolerance)
+575,T00574,V23,C23,D039,FA004,review,timestamp,0.00,"Thu 04:40, outside shift 06:00 to 19:00 on working days; telematics active 07:08 to 18:04 that day, outside that span"
+586,T00585,V15,C15,D015,FA010,review,unit_price,6.87,"4.139 a gallon of regular, 26.6% above the median 3.269 of 4 other fills within 30 miles that day"
+596,T00595,V09,C09,D009,FA001,review,gallons,9.99,17.095 gallons into a 14 gallon tank (5% tolerance)
+602,T00601,V32,C32,D032,DQ001,error,timestamp,0.00,'2026-02-30T11:06:00-06:00' is not a real date and time
+613,T00612,V07,C07,D007,FA003,review,gallons,2.41,"12.8 MPG over the 3 fills to this one (538.1 miles, 41.9 gallons); expected 13 to 21"
+618,T00617,V29,C29,D029,DQ005,error,amount,0.00,amount 93.34 but 23.42 gallons at 3.649 is 85.46
+619,T00618,V10,C10,D010,FA002,review,gallons,27.67,8.569 gallons 0 telematics miles after fill T00616 on 2026-03-09; at 13 MPG those miles burn 0.0 gallons
+631,T00630,V17,C17,D017,DQ004,error,gallons,0.00,gallons -26.781 is not above zero (a reversal or credit belongs in its own feed)
+639,T00638,V01,C01,D001,DQ003,error,gallons,0.00,unreadable or blank: gallons
+677,T00676,V07,C07,D007,FA003,review,gallons,1.29,"12.6 MPG over the 3 fills to this one (508 miles, 40.4 gallons); expected 13 to 21"
+681,T00680,V09,C09,D009,FA001,review,gallons,12.18,17.783 gallons into a 14 gallon tank (5% tolerance)
+696,T00695,V14,C14,D014,FA010,review,unit_price,20.96,"4.239 a gallon of regular, 29.7% above the median 3.269 of 6 other fills within 30 miles that day"
+699,T00698,V33,C33,D033,FA006,review,grade,5.13,premium bought for a vehicle that takes regular
+702,T00701,V36,C36,D036,FA009,review,vehicle,35.02,V36 is in service the start to 2026-03-13; card C36 was used for it on 2026-03-17
+709,T00708,V30,C30,D030,FA002,review,gallons,18.95,6 gallons 0 telematics miles after fill T00703 on 2026-03-18; at 13 MPG those miles burn 0.0 gallons
+722,T00721,V07,C07,D007,FA003,review,gallons,6.38,"12.3 MPG over the 3 fills to this one (584 miles, 47.5 gallons); expected 13 to 21"
+736,T00735,V16,C16,D016,FA008,review,odometer,0.00,entered 31151 but telematics read 22052.3 to 22154.1 that day
+740,T00739,V07,C07,D007,FA003,review,gallons,0.00,"12.8 MPG over the 3 fills to this one (523.4 miles, 40.9 gallons); expected 13 to 21"
+754,T00753,V06,C06,D006,FA005,review,merchant,0.00,merchant M15 is 79.4 miles from base and 73.1 miles outside that day's route box
+761,T00760,V09,C09,D009,FA001,review,gallons,8.68,16.705 gallons into a 14 gallon tank (5% tolerance)
+764,T00763,V14,C14,D014,FA004,review,timestamp,0.00,"Tue 21:26, outside shift 06:00 to 19:00 on working days; telematics active 06:52 to 16:25 that day, outside that span"
+766,T00765,V11,C11,D011,FA005,review,merchant,0.00,merchant M17 is 70.7 miles from base and 57.7 miles outside that day's route box
+767,T00766,V30,C30,D030,FA010,review,unit_price,13.73,"4.149 a gallon of regular, 28.9% above the median 3.219 of 5 other fills within 30 miles that day"
+769,T00768,V20,C20,D020,FA008,review,odometer,0.00,entered 70356 but telematics read 69240.4 to 69364.9 that day
+777,T00776,V36,C36,D036,FA009,review,vehicle,34.64,V36 is in service the start to 2026-03-13; card C36 was used for it on 2026-03-25
+784,T00783,V07,C07,D007,FA003,review,gallons,13.02,"11.9 MPG over the 3 fills to this one (584.3 miles, 49.3 gallons); expected 13 to 21"
+788,T00787,V08,C08,D008,DQ004,error,gallons,0.00,gallons -18.547 is not above zero (a reversal or credit belongs in its own feed)
+798,T00796,V23,C23,D023,DQ006,error,txn,0.00,transaction id T00796 already appears on an earlier row
+812,T00811,V07,C07,D007,FA003,review,gallons,0.00,"12.6 MPG over the 3 fills to this one (518 miles, 41.0 gallons); expected 13 to 21"
+858,T00857,V07,C07,D007,FA003,review,gallons,16.14,"11.0 MPG over the 3 fills to this one (588.2 miles, 53.2 gallons); expected 13 to 21"
